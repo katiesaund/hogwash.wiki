@@ -1,5 +1,8 @@
 # How hogwash works   
 ## Continuous phenotype  
+
+This package reads in one phenotype phenotype (either continuous or binary), a matrix of binary genotypes, and a phylogenetic tree. Given these inputs it performs an ancestral reconstruction of that phenotype and each genotypes. The ancestral reconstructions are used to perform one of several tests to associate the presence/absence of the genotypes with the phenotype. The three test options: 1. Continuous, 2. Synchronous, and 3. Convergence (tests are described in detail below). Once the test finishes running it returns (i) p-values for all genotypes tested, (ii) a manhattan plot of those p-values; if any of those genotypes tested were significant after FDR correction it also returns (iii) a list of significant hits and (iv) figures of the genotype & phenotype reconstructions on the tree.  
+
 ### Continuous test  
 This test extends GWAS to a continuous phenotype. This test answers the question ‘Does the phenotype change more than expected on genotype transition edges than on genotype non-transition edges?’ Genotype transitions are defined as any edge where the parent node and child node are not equal: wild type (0) to mutant (1) or vice versa: mutant (1) to wild type (0). Phenotype “transitions” are ignored because with a continuous phenotype most parent node values differ from the child node value. Instead of using phenotype “transition” as a metric, this method calculates the absolute value change for the phenotype on each tree edge. 
 
