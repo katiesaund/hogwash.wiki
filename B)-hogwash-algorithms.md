@@ -7,6 +7,8 @@ This package reads in one phenotype (either continuous or binary), a matrix of b
   
 Once a test finishes running it returns (i) p-values for all genotypes tested, (ii) a manhattan plot of those p-values; if any of the genotypes tested were significant associated with the phenotype after FDR correction it also returns (iii) a list of significant hits and (iv) figures of the genotype & phenotype reconstructions on the tree.  
 
+A feature of hogwash is the ability to organize genotypes into biological meaningful groups. Testing for an association between an individual SNP a phenotype is quite stringent, but patterns may emerge when grouping together biologically related genotypes. For example, grouping all variants (insertions, deletions and SNPs) within a gene or promoter region. Grouped genotypes could have increased power to identify convergent evolution  because it captures larger trends in functional impact at the group level and reduces the multiple testing correction burden. Use cases for this method could be to group SNPs into genes, kmers or genes into pathways, etc... Each of the three tests can be run on disaggregated data or aggregated data with the addition of a grouping key which is described on the inputs page. 
+
 ### A note on nomenclature: 
 #### Talking about phylogenetic trees: 
 ![phylogenetic tree](https://github.com/katiesaund/hogwash/blob/master/dummy_data/tree_with_nomenclature_for_wiki.png)
@@ -18,11 +20,17 @@ Edges: the line defined by two nodes
 #### Convergent evolution vs parallel evolution:
 While convergent evolution and parallel evolution have specific meanings, those definitions are often confused and hard to disentangle. I’ve found that the nuanced differences between convergent and parallel evolution are frequently lost in conversation. For the purposes of this software package, I prefer to call all episodes of independent evolution of a trait "convergence." 
 
-## All tests start with: ancestral reconstruction & confidence
+## All tests start with ancestral reconstruction & confidence
+### Ancestral reconstruction
 Given a phylogenetic tree and trait for each tree tip an ancestral reconstruction is created wherein the value of the trait at each internal node is predicted. To learn more about the ancestral reconstruction tool please read the [ape::ace() documentation](https://www.rdocumentation.org/packages/ape/versions/5.3/topics/ace). Ancestral reconstruction for binary characters is performed with maximum likelihood and either an equal rates or all rates different model (the best model is chosen for each reconstruction). 
 Binary phenotype: 
 ![ancestral reconstruction](https://github.com/katiesaund/hogwash/blob/master/dummy_data/ancestral_reconstruction.png)
 
+### Confidence
+A tree edge is excluded from analysis if it: 
+* has low bootstrap support (< 70%),
+* is very long (>10% of total tree edge length),
+* or has low ancestral reconstruction support (maximum likelihood < .875) from either the phenotype or genotype reconstruction. 
 
 ## 1. Continuous test (input: continuous phenotype)
 ### Does the phenotype change more than expected by chance on genotype transition edges than on genotype non-transition edges?
