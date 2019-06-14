@@ -14,3 +14,13 @@ hogwash(pheno,
         annotation = NULL,
         group_genotype_key = NULL)
 ```
+
+`pheno` Phenotype  
+`geno` Genotype  
+`tree` Phylogenetic tree  
+`file_name` Prefix .pdf and .rda output files
+`dir` Directory to save output files in
+`perm` Number of permutations to run
+`fdr` False discovery rate
+`bootstrap` Lowest value bootstrap value to consider a tree edge to be high confidence
+`group_genotype_key` Key to put disaggregated genotypes into biologically meaningful groups
