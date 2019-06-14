@@ -4,8 +4,7 @@ The hogwash function with default values included.
   
  
   
-`
-  
+```
 hogwash(pheno, 
          geno,  
          tree,      
@@ -15,6 +14,7 @@ hogwash(pheno,
          fdr = 0.15,
          bootstrap = 0.70,
          annotation = NULL,
-         group_genotype_key = NULL)`
+         group_genotype_key = NULL)
+```
 
 
