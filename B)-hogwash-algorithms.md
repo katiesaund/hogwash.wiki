@@ -1,9 +1,9 @@
 # How hogwash works   
-This package reads in one phenotype (either continuous or binary), a matrix of binary genotypes, and a phylogenetic tree. Given these inputs it performs an ancestral reconstruction of that phenotype and each genotype. The ancestral reconstructions are used to perform one of several tests to associate the the genotypes with the phenotype. The three tests: 
+This package reads in one phenotype (either continuous or binary), a matrix of binary genotypes, and a phylogenetic tree. Given these inputs it performs an ancestral reconstruction of that phenotype and each genotype. The ancestral reconstructions are used to perform one of several tests to associate the the genotypes with the phenotype: 
 
-1. Continuous  
-2. Synchronous  
-3. Convergence  
+1. Continuous Test
+2. Synchronous Test
+3. Convergence Test 
   
 Once a test finishes running it returns (i) p-values for all genotypes tested, (ii) a manhattan plot of those p-values; if any of the genotypes tested were significant associated with the phenotype after FDR correction it also returns (iii) a list of significant hits and (iv) figures of the genotype & phenotype reconstructions on the tree.  
 
@@ -18,8 +18,15 @@ Edges: the line defined by two nodes
 #### Convergent evolution vs parallel evolution:
 While convergent evolution and parallel evolution have specific meanings, those definitions are often confused and hard to disentangle. I’ve found that the nuanced differences between convergent and parallel evolution are frequently lost in conversation. For the purposes of this software package, I prefer to call all episodes of independent evolution of a trait "convergence." 
 
+## All tests start with: ancestral reconstruction & confidence
+Given a phylogenetic tree and trait for each tree tip an ancestral reconstruction is created wherein the value of the trait at each internal node is predicted. To learn more about the ancestral reconstruction tool please read the [ape::ace() documentation](https://www.rdocumentation.org/packages/ape/versions/5.3/topics/ace). Ancestral reconstruction for binary characters is performed with maximum likelihood and either an equal rates or all rates different model (the best model is chosen for each reconstruction). 
+Binary phenotype: 
+![ancestral reconstruction](https://github.com/katiesaund/hogwash/blob/master/dummy_data/ancestral_reconstruction.png)
+
+
 ## 1. Continuous test (input: continuous phenotype)
 ### Does the phenotype change more than expected by chance on genotype transition edges than on genotype non-transition edges?
+
 Genotype transitions are defined as any edge where the parent node and child node are not equal. 
 
 | Genotype edge type | parent node value | child node value |   
