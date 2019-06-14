@@ -11,7 +11,7 @@ Column annotations
 -Locus: whether or not the p-value is significant after multiple test correction. (Not significant in white, significant in blue)
 -Optional: Number of genetic loci included in the group (only appears when genotype is grouped according to a user provided key)
 
-###Row annotations: 
+### Row annotations: 
 #### For Synchronous test only: 
 Phenotype transition. 1 (dark green) = transition edge. 0 (light green) = not a transition edge. -1 (white) = NA. NA indicates that the edge is low confidence and therefore cannot be characterized as either transition or non-transition edge. 
 
