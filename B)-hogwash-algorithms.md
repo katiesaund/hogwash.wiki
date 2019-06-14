@@ -20,13 +20,20 @@ While convergent evolution and parallel evolution have specific meanings, those 
 
 ## Continuous test (input: continuous phenotype)
 ### Does the phenotype change more than expected on genotype transition edges than on genotype non-transition edges?
-Genotype transitions are defined as any edge where the parent node and child node are not equal. The two cases: 
+Genotype transitions are defined as any edge where the parent node and child node are not equal:
 
 | parent node value | child node value |   
 |-|-| 
 | wild type (0) | mutant (1) |  
 | mutant (1) | wild type (0) |  
+
 The absolute value of the phenotype change on each edge is measured.
+
+Then the distributions of the delta phenotype on genotype transition edges versus non-transition edges are compared. On the left: the delta phenotype is noticeably higher on transition edges (purple), suggesting an association between a change in the genotype and a change in the phenotype. On the right the two delta phenotype distributions are nearly identical, suggesting the genotype transitions are not associated with phenotype changes. 
+
+![continuous algorithm](https://github.com/katiesaund/hogwash/blob/master/dummy_data/continuous_algorithm_demo.png)
+
+The two phenotype distributions are compared using a two-sided Komogorov-Smirnov (KS) test. The test's output, a KS test statistic, is recorded. Then a permutation test is performed: the 
 
 ## Synchronous test (input: binary phenotype)
 This test is an extension of PhyC (see below), but with the goal of decreasing false positive by requiring more stringent association between the genotype and phenotype. This test answers the question ‘Do genotype transitions occur more often than expected on phenotype transition edges than on phenotype non-transition edges?’ Unlike in PhyC genotype transitions are defined as any edge where the parent node and child node are not equal: wild type (0) to mutant (1) or vice versa: mutant (1) to wild type (0). Phenotype transitions are defined similarly: any edge where the parent node and child node are not equal. 
