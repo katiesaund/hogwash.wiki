@@ -53,7 +53,7 @@ The two phenotype distributions are compared using a two-sample Kolmogorov–Smi
 
 ## 2. Synchronous test (input: binary phenotype)
 ### Do genotype transitions occur more often than expected by chance on phenotype transition edges than on phenotype non-transition edges?
-This test is an extension of PhyC (see below), but with the goal of decreasing false positive by requiring more stringent association between the genotype and phenotype. Unlike in PhyC genotype transitions are defined as any edge where the parent node and child node are not equal: wild type (0) to mutant (1) or vice versa: mutant (1) to wild type (0). Phenotype transitions are defined similarly: any edge where the parent node and child node are not equal. 
+This test is an extension of PhyC (see below), but with the goal of decreasing false positive by requiring more stringent association between the genotype and phenotype. The number of edges on the tree where both a genotype transition and phenotype transition occurs is calculated. Then a permutation test is run where the classification of edges as genotype transition edges are randomized on the tree. The number of edges where the permuted genotype transitions coincide with the phenotype transition is recorded for each permutation, creating a null distribution. An empirical p-value is calculated based on the observed number of edges as compared to the null distribution. 
 
 Transition edges are defined as in (1.) but phenotypes, which are now binary, are also classified in this way:
 
@@ -67,6 +67,8 @@ Transition edges are defined as in (1.) but phenotypes, which are now binary, ar
 ## 3. Convergence test (input: binary phenotype)
 ### Does the genotype transition from wild type to mutant more often than expected by chance on edges where the phenotype is present than where the phenotype is absent?  
 This test is my implementation of the PhyC algorithm described in [Farhat et al.’s 2013 Nature genetics paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3887553/). If a genotype mutates more often on edges with the phenotypic trait of interest, there is a positive correlation between the genotype mutation and the phenotype. This approach controls for population structure by requiring the overlap of the phenotype with the genotype transition, rather than the overlap of the phenotype presence with genotype presence. 
+
+The number of edges on the tree where both a genotype mutates (0 -> 1) and the phenotype is present occurs is calculated. Then a permutation test is run where the genotype mutations (0 -> 1) are randomized on the tree. The number of edges where the permuted genotype mutation (0 -> 1) coincides with the phenotype transition is recorded for each permutation, creating a null distribution. An empirical p-value is calculated based on the observed number of edges as compared to the null distribution. 
 
 Edges definitions are as follows: 
 * Genotype: the only genotype edges of interest are edges where a mutation appears. 
