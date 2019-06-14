@@ -1,6 +1,12 @@
-Bacterial GWAS are the application of the GWAS method, pioneered in humans since the mid-2000s, to bacterial genomes. Bacterial genomes present different pros and cons that human genomes when applying GWAS methods. Bacteria have clonal populations, so it's easy to identify false positives when association genetic loci with phenotypes. Therefore it's critical to control for population structure during association testing. One paper that pioneered this effort was Farhat et al's [2013 Nature Genetics paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3887553/) which introduced the algorithm for PhyC - a bGWAS method that uses convergence to identify loci associated with antibiotic resistance in Mycobacterium tuberculosis. 
+Bacterial GWAS are the application of the GWAS method, pioneered in humans since the mid-2000s, to bacterial genomes. Bacterial genomes present different pros and cons that human genomes when applying GWAS methods. Bacteria have clonal populations, so it's easy to identify false positives when association genetic loci with phenotypes. Therefore it's critical to control for population structure during association testing. One paper that pioneered this effort was 
 
-Here are my favorite bGWAS reviews: 
+Here are two great bGWAS reviews: 
 
-And some seminal papers: 
+* [2015: The advent of genome-wide associations studies for bacteria by Chen & Shapiro](https://www.ncbi.nlm.nih.gov/pubmed/25835153) 
+* [2016: Microbial genome-wide association studies: lessons from human GWAS by Power, Parkhill, & de Oliveira](https://www.ncbi.nlm.nih.gov/pubmed/27840430)
+  
+And three excellent bGWAS papers: 
 
+* [2013: Genomic Analysis Identifies Targets of Convergent Positive Selection in Drug Resistant Mycobacterium tuberculosis by Farhat et al.](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3887553/)  which introduced the PhyC algorithm, method that uses convergence to identify loci associated with antibiotic resistance in Mycobacterium tuberculosis. 
+* [2016: Genomic and functional analyses of Mycobacterium tuberculosis strains implicate ald in D-cycloserine resistance by Desjardins et al.](https://www.ncbi.nlm.nih.gov/pubmed/27064254)
+* [2018: A phylogenetic method to perform genome-wide association studies in microbes that accounts for population structure and recombination by Collins & Didelot](https://www.ncbi.nlm.nih.gov/pubmed/29401456) TreeWAS is a powerful, easy to use R package with three different methods for performing bGWAS. 
