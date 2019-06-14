@@ -1,10 +1,12 @@
-# hogwash()
-## The only function you need to know
+# hogwash(): The only function you need to know
 
-The hogwash function with default values included. 
+The hogwash function with default values included.  
+  
+ 
 `hogwash(pheno,  
-geno,  
-               tree,  
+geno,   
+tree,    
+
                  file_name,
                  dir,
                  perm = 10000,
