@@ -11,7 +11,7 @@ A feature of hogwash is the ability to organize genotypes into biological meanin
 
 ### A note on nomenclature: 
 #### Talking about phylogenetic trees: 
-![phylogenetic tree](https://github.com/katiesaund/hogwash/blob/master/dummy_data/tree_with_nomenclature_for_wiki.png)
+![phylogenetic tree](https://github.com/katiesaund/hogwash/blob/master/data/tree_with_nomenclature_for_wiki.png)
   
 Nodes: bifurcation points   
 Tips: termini  
@@ -24,7 +24,7 @@ While convergent evolution and parallel evolution have specific meanings, those 
 ### Ancestral reconstruction
 Given a phylogenetic tree and trait for each tree tip an ancestral reconstruction is created wherein the value of the trait at each internal node is predicted. To learn more about the ancestral reconstruction tool please read the [ape::ace() documentation](https://www.rdocumentation.org/packages/ape/versions/5.3/topics/ace). Ancestral reconstruction for binary characters is performed with maximum likelihood and either an equal rates or all rates different model (the best model is chosen for each reconstruction). 
 Binary phenotype: 
-![ancestral reconstruction](https://github.com/katiesaund/hogwash/blob/master/dummy_data/ancestral_reconstruction.png)
+![ancestral reconstruction](https://github.com/katiesaund/hogwash/blob/master/data/ancestral_reconstruction.png)
 
 ### Confidence
 A tree edge is excluded from analysis if it: 
@@ -46,7 +46,7 @@ Genotype transitions are defined as any edge where the parent node and child nod
 
 The absolute value of the phenotype change on each edge is measured. Then the distributions of the delta phenotype on genotype transition edges versus non-transition edges are compared.  
 
-![continuous algorithm](https://github.com/katiesaund/hogwash/blob/master/dummy_data/continuous_algorithm_demo.png)
+![continuous algorithm](https://github.com/katiesaund/hogwash/blob/master/data/continuous_algorithm_demo.png)
 Left panel: the delta phenotype is noticeably higher on transition edges (purple), suggesting an association between a change in the genotype and a change in the phenotype. Right panel: the two delta phenotype distributions are nearly identical, suggesting the genotype transitions are not associated with phenotype changes.    
 
 The two phenotype distributions are compared using a two-sample Kolmogorov–Smirnov (KS) test. The test's output, the KS test statistic, is recorded. Then a permutation test is performed wherein the classification of each edge as a genotype transition or non-transition edge is randomized. The KS test is repeated on the permuted data. An empirical p-value is calculated based on the observed vs. permuted KS test statistics. 
