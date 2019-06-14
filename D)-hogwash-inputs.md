@@ -1,7 +1,7 @@
 # Input data
 ## Required data
 ### Phenotype
-The required structure of the phenotype data object is a tab separated matrix. The rows of correspond to samples and should be ordered to match the tips of the phylogenetic tree. There should only be one column, which contains the phenotype data. The matrix should have both row names and column names. The row names must exactly match the tree’s tip labels. The phenotype can either be binary (0/1) or continuous. At this time hogwash does not support multiple categorical phenotypes (eg. ‘A’, ‘B’, & ‘C’). 
+The required structure of the phenotype data object is a matrix. The rows correspond to samples and should be ordered to match the tips of the phylogenetic tree. There should only be one column, which contains the phenotype data. The matrix should have both row names and column names. The row names must exactly match the tree’s tip labels. The phenotype can either be binary (0/1) or continuous. At this time hogwash **does not** support multiple categorical phenotypes (eg. ‘A’, ‘B’, & ‘C’). 
 
 Discrete phenotype:  
 
@@ -20,10 +20,11 @@ Continuous phenotype:
 | sample_2 | 1.20 |   
 | sample_3 | 0.05 |  
 | sample_4 | 2.70 |    
-Ideally, continuous phenotype data would be normally distributed. If your data are not normal, please consider transforming them (e.g. log transform) prior to running your GWAS. 
+
+Ideally, continuous phenotype data would be normally distributed. If your data are not normal, please consider transforming them (e.g. log transform) prior to running hogwash. 
 
 ### Genotype
-The required structure of the genotype data object is a tab separated matrix. The rows correspond to samples and should be ordered to match the tips of the phylogenetic tree. The columns correspond to individual genotypes. The matrix should have both row names and column names. The row names must exactly match the tree’s tip labels. Genotypes can be SNPs (core genome) or genes (accessory genome). Genotypes must be coded a binary (0/1).  
+The required structure of the genotype data object is a matrix. The rows correspond to samples and should be ordered to match the tips of the phylogenetic tree. The columns correspond to individual genotypes. The matrix should have both row names and column names. The row names must exactly match the tree’s tip labels. Genotypes can be SNPs (core genome), genes (accessory genome) or other types (indels, pathways, etc...). Genotypes must be coded a binary (0/1).  
   
 Genotype:  
 
@@ -35,17 +36,17 @@ Genotype:
 | sample_4 | 1 | 1 | 1 | 0 | 1 |  
    
 ### Phylogenetic tree
-The phylogenetic tree should be rooted, but if not it will be rooted using the midpoint method. I recommend building your phylogenetic tree with an outgroup, root to the outgroup, and then removing the outgroup from the tree. 
+The phylogenetic tree should be rooted, but if not the tree will be rooted using the midpoint method. I recommend building your phylogenetic tree with an outgroup, root using the outgroup, and then remove the outgroup prior to running hogwash. 
 <tree img, tips label sample_1 to sample_4 in that order>
 
 
 ## Optional data
 ### Grouping genotypes key
-Hogwash allows the user to create ancestral reconstructions for individual genotypes, then condense them into meaningful groups. 
+hogwash allows the user to create ancestral reconstructions for individual genotypes and then condense them into meaningful groups. 
 
-Requiring that an individual SNP occur in multiple lineages may be too stringent, but instead if all relevant SNPs from a gene are grouped together the power to identify convergent evolution will be increased because this grouping method could capture larger trends in functional impact at the gene level and a reduction in multiple testing. This method can be used for either grouping SNPs into genes or grouping genes or  into pathway. 
+Requiring that an individual SNP occur in multiple lineages may be too stringent, but instead if all relevant SNPs from a gene are grouped together the power to identify convergent evolution will be increased because this grouping method could capture larger trends in functional impact at the gene level and a reduce the multiple testing correction burden. Use cases for this method could be to group SNPs into genes or genes into pathways. 
 
-The required structure of the grouping genotypes key data object is a tab-separated matrix. Each row corresponds to one genotype. The first column must have the names of every genotype included in the genotype matrix. The second column must have a name for a group that the item in the 1st column belongs to. There do not need to be row names. The column names are used in output plots and therefore must be included. 
+The required structure of the grouping genotypes key data object is a matrix. Each row corresponds to one genotype. The first column must have the names of every genotype included in the genotype matrix. The second column must have a name for a group to which the item in the first column belongs. Row names are not required. The column names are used in output plots and therefore must be included. 
   
 |  SNP   | GENE     |           
 |----------|--------------|      
@@ -58,7 +59,7 @@ The required structure of the grouping genotypes key data object is a tab-separa
 |SNP_7 | GENE_D |   
   
 ## Permutation number  
-The default value is 10,000. Larger values make take prohibitively long to run.  
+The default value is 10,000. Larger values may take prohibitively long to run.  
   
 ## False discovery rate  
 The default value is 0.15.   
