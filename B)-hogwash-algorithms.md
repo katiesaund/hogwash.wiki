@@ -64,7 +64,7 @@ Edges definitions are as follows:
 | Other | wild type (0) | wild type (0) |  
 | Other | mutant (1) | mutant (1) | 
 
-| Phenotype edge type | parent node value | child node value |   
+| Phenotype edge type | Phenotype **edge** value |   
 |-|-|-|
 | Present| mutant (1) |  
 | Absent | wild type (0) |  
