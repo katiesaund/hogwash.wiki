@@ -4,7 +4,7 @@
 The hogwash function with default values included. 
 
 `hogwash(pheno,
-                 geno,
+geno,
                  tree,
                  file_name,
                  dir,
