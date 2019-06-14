@@ -14,8 +14,10 @@ This test is an implementation of the PhyC algorithm described in [Farhat et alâ
 Comparing the three tests: 
 
 |                  | Phenotype | Genotype | Question|  
-|---------------|----------------|---------------|-------------|  
-| Discrete convergence | Reconstructed edge value: phenotype is 1 or 0. | Transition edges: parent 0, child 1 | Does the genotype transition from wild type to mutant more often than expected by chance on phenotype present (1) edges than phenotype absent (0) edges? |  
-| Discrete Synchronous | Transition edges: node unequal. Non-transition edges: nodes equal. | Transition edges: node unequal. Non-transition edges: nodes equal. | Do genotype transitions occur more often than expected on phenotype transition edges than on phenotype non-transition edges? |   
-| Continuous | Absolute value of phenotype change on each edge.  | Transition edges: node unequal. Non-transition edges: nodes equal. | Does the phenotype change more than expected on genotype transition edges than on genotype non-transition edges?|   
+|---------------|----------------|---------------|-------------| 
+| Continuous | Continous. Absolute value of phenotype change on each edge.  | Transition edges: node unequal. Non-transition edges: nodes equal. | Does the phenotype change more than expected on genotype transition edges than on genotype non-transition edges?| 
+| Synchronous | Discrete. Transition edges: nodes unequal. Non-transition edges: nodes equal. | Transition edges: nodes unequal. Non-transition edges: nodes equal. | Do genotype transitions occur more often than expected on phenotype transition edges than on phenotype non-transition edges? |   
+| Convergence | Discrete. Ancestral reconstruction edge value: phenotype is 1 or 0. | Transition edges: parent 0, child 1 | Does the genotype transition from wild type to mutant more often than expected by chance on phenotype present (1) edges than phenotype absent (0) edges? |  
+
+   
 
