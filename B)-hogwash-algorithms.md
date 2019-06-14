@@ -8,15 +8,25 @@ This package reads in one phenotype (either continuous or binary), a matrix of b
 Once a test finishes running it returns (i) p-values for all genotypes tested, (ii) a manhattan plot of those p-values; if any of the genotypes tested were significant associated with the phenotype after FDR correction it also returns (iii) a list of significant hits and (iv) figures of the genotype & phenotype reconstructions on the tree.  
 
 ### A note on nomenclature: 
-How to talk about phylogenetic trees: 
+#### Talking about phylogenetic trees: 
+![phylogenetic tree](https://github.com/katiesaund/hogwash/blob/master/dummy_data/tree_with_nomenclature_for_wiki.png)
+  
+Nodes: bifurcation points   
+Tips: termini  
+Edges: the line defined by two nodes  
 
-
-Convergent evolution vs parallel evolution:
-Convergent evolution is the recurrence of a feature across multiple species. Parallel evolution is the recurrence of a feature within a species. While hogwash was designed to work within a single bacterial species with strong clonal structure, I use the words convergent and parallel interchangeably because I’ve found ‘convergent evolution’ is more intuitive and recognizable than the precise, but more obscure ‘parallel evolution.’
+#### Convergent evolution vs parallel evolution:
+While convergent evolution and parallel evolution have specific meanings, those definitions are often confused and hard to disentangle. I’ve found that the nuanced differences between convergent and parallel evolution are frequently lost in conversation. For the purposes of this software package, I prefer to call all episodes of independent evolution of a trait "convergence." 
 
 ## Continuous test (input: continuous phenotype)
 ### Does the phenotype change more than expected on genotype transition edges than on genotype non-transition edges?
-Genotype transitions are defined as any edge where the parent node and child node are not equal: wild type (0) to mutant (1) or vice versa: mutant (1) to wild type (0). The absolute value of the phenotype change on each edge is measured.
+Genotype transitions are defined as any edge where the parent node and child node are not equal. The two cases: 
+
+| parent node value | child node value |   
+|-|-| 
+| wild type (0) | mutant (1) |  
+| mutant (1) | wild type (0) |  
+The absolute value of the phenotype change on each edge is measured.
 
 ## Synchronous test (input: binary phenotype)
 This test is an extension of PhyC (see below), but with the goal of decreasing false positive by requiring more stringent association between the genotype and phenotype. This test answers the question ‘Do genotype transitions occur more often than expected on phenotype transition edges than on phenotype non-transition edges?’ Unlike in PhyC genotype transitions are defined as any edge where the parent node and child node are not equal: wild type (0) to mutant (1) or vice versa: mutant (1) to wild type (0). Phenotype transitions are defined similarly: any edge where the parent node and child node are not equal. 
