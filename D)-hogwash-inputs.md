@@ -4,7 +4,8 @@
 The required structure of the phenotype data object is a tab separated matrix. The rows of correspond to samples and should be ordered to match the tips of the phylogenetic tree. There should only be one column, which contains the phenotype data. The matrix should have both row names and column names. The row names must exactly match the tree’s tip labels. The phenotype can either be binary (0/1) or continuous. At this time hogwash does not support multiple categorical phenotypes (eg. ‘A’, ‘B’, & ‘C’). 
 
 Discrete phenotype:  
-|                  | Antibiotic_resistant |   
+
+|                  | Antibiotic_resistance |   
 |---------------|---------------------------|  
 | sample_1 | 0 |   
 | sample_2 | 0 |   
@@ -12,6 +13,7 @@ Discrete phenotype:
 | sample_4 | 1 |  
 
 Continuous phenotype:  
+
 |                  | Toxin_production |   
 |---------------|-------------------------|  
 | sample_1 | 0.10 |   
@@ -24,6 +26,7 @@ Ideally, continuous phenotype data would be normally distributed. If your data a
 The required structure of the genotype data object is a tab separated matrix. The rows correspond to samples and should be ordered to match the tips of the phylogenetic tree. The columns correspond to individual genotypes. The matrix should have both row names and column names. The row names must exactly match the tree’s tip labels. Genotypes can be SNPs (core genome) or genes (accessory genome). Genotypes must be coded a binary (0/1).  
   
 Genotype:  
+
 |                  | SNP_1 | SNP_2 | SNP_3 | SNP_4 | SNP_5 |         
 |---------------|-----------|-----------|-----------|------------|-----------|      
 | sample_1 | 0 | 1 | 1 | 0 | 0 |  
@@ -61,7 +64,4 @@ The default value is 10,000. Larger values make take prohibitively long to run.
 The default value is 0.15.   
   
 ## Bootstrap confidence threshold  
-The default value is 0.70 based on the value found in [Farhat et al’s 2013 Nature genetics paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3887553/).  
-  
-## Annotation 
-Need to (1) check that annotations still work. I haven’t used them in a long time. (2) know what format will work here. 
+The default value is 0.70 based on the value found in [Farhat et al’s 2013 Nature genetics paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3887553/).   
