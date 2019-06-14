@@ -23,7 +23,7 @@ While convergent evolution and parallel evolution have specific meanings, those 
 Genotype transitions are defined as any edge where the parent node and child node are not equal. 
 
 | Genotype edge type | parent node value | child node value |   
-|-|-| 
+|-|-|-|
 | Transition | wild type (0) | mutant (1) |  
 | Transition | mutant (1) | wild type (0) |  
 | Non-transition | wild type (0) | wild type (0) |  
