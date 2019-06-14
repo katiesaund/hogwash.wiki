@@ -2,10 +2,9 @@
 ## The only function you need to know
 
 The hogwash function with default values included. 
-
-`hogwash(pheno,
-geno,
-                 tree,
+`hogwash(pheno,  
+geno,  
+               tree,  
                  file_name,
                  dir,
                  perm = 10000,
@@ -13,4 +12,5 @@ geno,
                  bootstrap = 0.70,
                  annotation = NULL,
                  group_genotype_key = NULL)`
+
 
