@@ -11,7 +11,6 @@ hogwash(pheno,
         perm = 10000,
         fdr = 0.15,
         bootstrap = 0.70,
-        annotation = NULL,
         group_genotype_key = NULL)
 ```
 
