@@ -6,7 +6,7 @@ The hogwash function with default values included.
 hogwash(pheno, 
         geno,  
         tree,      
-        file_name = paste(Sys.Date(), "_hogwash"),
+        file_name = paste(Sys.Date(), "_hogwash", sep = ""),
         dir = ".",
         perm = 10000,
         fdr = 0.15,
