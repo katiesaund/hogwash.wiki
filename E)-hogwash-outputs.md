@@ -58,7 +58,7 @@ This rdata file contains multiple types of data objects.
 `object$delta_pheno_table` A list of names matrices. Each tested genotype has a matrix that describes the sum of the absolute value in phenotype change on each of the following types of tree edges: genotype 0 &rightarrow; 1, genotype 1 &rightarrow; 0, and no change in genotype (either 0 &rightarrow; 0 or 1 &rightarrow; 1).  
 Example:  
  
-| | sum(\| \delta phenotype\|) |
+| | sum(\|delta phenotype\|) |
 | - | - |
 |geno_parent_0_child_1  |                 0.88|
 |geno_parent_1_child_0  |                 0.00|
