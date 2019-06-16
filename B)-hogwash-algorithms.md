@@ -28,7 +28,7 @@ Given a phylogenetic tree and trait for each tree tip an ancestral reconstructio
 Binary phenotype: 
 ![ancestral reconstruction](https://github.com/katiesaund/hogwash/blob/master/data/ancestral_reconstruction.png)
 
-In this ancestral reconstruction we infer that antibiotic resistance evolved three separate times: 
+From the ancestral reconstruction above we infer that antibiotic resistance evolved three separate times: 
 
 1. Ancestor to t1 & t9
 2. Ancestor to t7
@@ -38,6 +38,7 @@ In this ancestral reconstruction we infer that antibiotic resistance evolved thr
 A tree edge is excluded from analysis if it: 
 * has low bootstrap support (< 70%),
 * is very long (>10% of total tree edge length),
+* is not fully bifurcating, 
 * or has low ancestral reconstruction support (maximum likelihood < .875) from either the phenotype or genotype reconstruction. 
 
 ## 1. Continuous test (input: continuous phenotype)
