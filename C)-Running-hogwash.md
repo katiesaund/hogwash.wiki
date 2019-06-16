@@ -34,3 +34,58 @@ hogwash(pheno,
 `group_genotype_key` Key to put genotypes into biologically meaningful groups  
   
 See the next page for detailed descriptions of inputs.  
+
+## Instructions to run example data on your computer: 
+
+### Run the Continuous Test
+```
+library(hogwash)
+phenotype <- hogwash::growth
+genotype <- hogwash::genotype
+tree <- hogwash::tree
+
+hogwash(pheno = phenotype, 
+        geno = genotype,  
+        tree = tree)
+```
+
+### Run both the Continuous Test while grouping SNPs into genes 
+```
+library(hogwash)
+phenotype <- hogwash::growth
+genotype <- hogwash::genotype
+tree <- hogwash::tree
+key <- hogwash::snp_gene_key
+
+hogwash(pheno = phenotype, 
+        geno = genotype,  
+        tree = tree,      
+        group_genotype_key = key)
+```
+
+### Run both the Synchronous Test & the Convergence Test 
+
+```
+library(hogwash)
+phenotype <- hogwash::antibiotic_resistance
+genotype <- hogwash::genotype
+tree <- hogwash::tree
+
+hogwash(pheno = phenotype, 
+        geno = genotype,  
+        tree = tree)
+```
+
+### Run both the Synchronous Test & the Convergence Test while grouping SNPs into genes 
+```
+library(hogwash)
+phenotype <- hogwash::antibiotic_resistance
+genotype <- hogwash::genotype
+tree <- hogwash::tree
+key <- hogwash::snp_gene_key
+
+hogwash(pheno = phenotype, 
+        geno = genotype,  
+        tree = tree,      
+        group_genotype_key = key)
+```
