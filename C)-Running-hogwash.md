@@ -5,8 +5,10 @@ If you haven't yet, install the package on your computer:
 install.packages("devtools")
 devtools::install_github("katiesaund/hogwash")
 ```
+Once it's been installed once you only need to call `library(hogwash)` in order to use the package. 
 
-The hogwash function with default values included.  
+
+The hogwash() function shown with its default values.  
   
 ```
 library(hogwash)
@@ -21,9 +23,9 @@ hogwash(pheno,
         group_genotype_key = NULL)
 ```
 
-`pheno` Phenotype   
-`geno` Genotype  
-`tree` Phylogenetic tree  
+`pheno` Phenotype - must be provided by the user   
+`geno` Genotype - must be provided by the user 
+`tree` Phylogenetic tree - must be provided by the user 
 `file_name` Prefix for both the .pdf and .rda output files  
 `dir` Directory in which to save the output files
 `perm` Number of permutations to run  
