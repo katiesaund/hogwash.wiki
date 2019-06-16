@@ -46,10 +46,10 @@ The heatmap describes the genotype by edge:
 ### Row annotations: 
 
 #### Synchronous Test 
-* Phenotype transition
-⋅⋅* 1 (dark green) = transition edge  
-⋅⋅* 0 (light green) = not a transition edge  
-⋅⋅* -1 (white) = NA. NA indicates that the edge is low confidence and therefore cannot be characterized as either transition or non-transition edge.  
+* Phenotype transition  
+  * 1 (dark green) = transition edge  
+  * 0 (light green) = not a transition edge  
+  * -1 (white) = NA. NA indicates that the edge is low confidence and therefore cannot be characterized as either transition or non-transition edge.  
 
 ![heatmap summary](https://github.com/katiesaund/hogwash/blob/master/data/synchronous_grouped_genotype_summary_heatmap.png)
 
@@ -64,10 +64,10 @@ For each significant locus three plots are created:
 
 ##### Convergence Test: 
 
-* Phenotype presence or absence 
-⋅⋅* 1 (dark green) = present.  
-⋅⋅* 0 (light green) = absent. 
-⋅⋅* -1 (white) = NA. NA indicates that the edge is low confidence and therefore cannot be characterized as either present or absent. 
+* Phenotype presence or absence   
+    * 1 (dark green) = present   
+    * 0 (light green) = absent  
+    * -1 (white) = NA. NA indicates that the edge is low confidence and therefore cannot be characterized as either present or absent.  
 
 For each significant locus three plots are created: 
 
