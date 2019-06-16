@@ -29,18 +29,28 @@ In cases where at least two loci were significant a heatmap will be created. Eac
 ![](https://github.com/katiesaund/hogwash/blob/master/data/ordered_by_tree_edge.png)
   
 ## Binary phenotype test output plots
-In cases where at least two loci were significant a heatmap will be created. Each column is a named genotype. Each row corresponds to an edge on the tree. The heatmap describes the genotype by edge. 1 (black) = transition edge. 0 (white) = non-transition edge. NA (grey) = low confidence (neither transition nor non-transition edge). 
-There are either 3-4 annotations: 
-Column annotations
--FDR corrected, -ln(p-value) (purple)
--Locus: whether or not the p-value is significant after multiple test correction. (Not significant in white, significant in blue)
--Optional: Number of genetic loci included in the group (only appears when genotype is grouped according to a user provided key)
+In cases where at least two loci were significant a heatmap will be created. Each column is a named genotype. Each row corresponds to an edge on the tree.  
 
+The heatmap describes the genotype by edge:  
 
+- 1 (black) = transition edge  
+- 0 (white) = non-transition edge  
+- NA (grey) = low confidence 
+
+### Column annotations:  
+
+- FDR corrected, -ln(p-value) (purple)
+- Locus: whether or not the p-value is significant after multiple test correction. (Not significant in white, significant in blue)
+- Optional: Number of genetic loci included in the group (only appears when genotype is grouped according to a user provided key)
 
 ### Row annotations: 
-#### For Synchronous test only: 
-Phenotype transition. 1 (dark green) = transition edge. 0 (light green) = not a transition edge. -1 (white) = NA. NA indicates that the edge is low confidence and therefore cannot be characterized as either transition or non-transition edge. 
+
+#### Synchronous Test 
+* Phenotype transition
+⋅⋅* 1 (dark green) = transition edge  
+⋅⋅* 0 (light green) = not a transition edge  
+⋅⋅* -1 (white) = NA. NA indicates that the edge is low confidence and therefore cannot be characterized as either transition or non-transition edge.  
+
 ![heatmap summary](https://github.com/katiesaund/hogwash/blob/master/data/synchronous_grouped_genotype_summary_heatmap.png)
 
 For each significant locus three plots are created: 
@@ -52,8 +62,12 @@ For each significant locus three plots are created:
 3. Synchronicity of genotype transition and phenotype transitions with the null distribution generated from the permutations.  
 ![](https://github.com/katiesaund/hogwash/blob/master/data/synchronous_null_distribution.png)
 
-##### For Convergence test only: 
-Phenotype presence or absence. 1 (dark green) = present.  0 (light green) = absent. -1 (white) = NA. NA indicates that the edge is low confidence and therefore cannot be characterized as either present or absent. 
+##### Convergence Test: 
+
+* Phenotype presence or absence 
+⋅⋅* 1 (dark green) = present.  
+⋅⋅* 0 (light green) = absent. 
+⋅⋅* -1 (white) = NA. NA indicates that the edge is low confidence and therefore cannot be characterized as either present or absent. 
 
 For each significant locus three plots are created: 
 
@@ -99,6 +113,3 @@ Example:
 - `object$high_confidence_trasition_edges` A list of numeric vectors. Each vector corresponds to the a tested genotype. The vectors are ordered by tree edges. High confidence genotype transition edges are indicated by 1, low confidence by 0.  
 - `object$num_high_confidence_trasition_edges` Named numeric vector with the total number of high confidence genotype transition edges for the respective genotype.  
 - `object$dropped_genotypes` A character vector with the names of genotypes removed from testing because they did not have at least two high confidence genotype transition edges.  
-
-
-
