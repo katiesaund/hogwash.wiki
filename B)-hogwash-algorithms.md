@@ -16,7 +16,7 @@ A unique feature of hogwash is the ability to organize genotypes into biological
   
 Nodes: bifurcation points   
 Tips: termini  
-Edges: the line defined by two nodes  
+Edges: the line defined by two adjacent nodes or a tip and the nearest node
 
 #### Convergent evolution vs parallel evolution:
 While convergent evolution and parallel evolution have specific meanings, those definitions are often confused and hard to disentangle. I’ve found that the nuanced differences between convergent and parallel evolution are frequently lost in conversation. For the purposes of this software package, I prefer to call all episodes of independent evolution of a trait "convergence." 
