@@ -23,7 +23,8 @@ While convergent evolution and parallel evolution have specific meanings, those 
 
 ## All tests start with ancestral reconstruction & confidence
 ### Ancestral reconstruction
-Given a phylogenetic tree and trait for each tree tip an ancestral reconstruction is created wherein the value of the trait at each internal node is predicted. To learn more about the ancestral reconstruction tool please read the [ape::ace() documentation](https://www.rdocumentation.org/packages/ape/versions/5.3/topics/ace). Ancestral reconstruction for binary characters is performed with maximum likelihood and either an equal rates or all rates different model (the best model is chosen for each reconstruction). 
+Given a phylogenetic tree and trait for each tree tip an ancestral reconstruction is created wherein the value of the trait at each internal node is predicted. To learn more about the ancestral reconstruction tool please read the [ape::ace() documentation](https://www.rdocumentation.org/packages/ape/versions/5.3/topics/ace). Ancestral reconstruction for binary characters is performed with maximum likelihood and either an equal rates or all rates different model (the best model is chosen for each reconstruction).  
+  
 Binary phenotype: 
 ![ancestral reconstruction](https://github.com/katiesaund/hogwash/blob/master/data/ancestral_reconstruction.png)
 
