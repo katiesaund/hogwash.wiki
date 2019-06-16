@@ -36,20 +36,32 @@ Column annotations
 -Locus: whether or not the p-value is significant after multiple test correction. (Not significant in white, significant in blue)
 -Optional: Number of genetic loci included in the group (only appears when genotype is grouped according to a user provided key)
 
+
+
 ### Row annotations: 
 #### For Synchronous test only: 
 Phenotype transition. 1 (dark green) = transition edge. 0 (light green) = not a transition edge. -1 (white) = NA. NA indicates that the edge is low confidence and therefore cannot be characterized as either transition or non-transition edge. 
+![heatmap summary](https://github.com/katiesaund/hogwash/blob/master/data/synchronous_grouped_genotype_summary_heatmap.png)
+
+For each significant locus three plots are created: 
+
+1. Phenotype transitions  
+![](https://github.com/katiesaund/hogwash/blob/master/data/synchronous_phenotype_transitio.png)  
+2. Genotype transitions  
+![](https://github.com/katiesaund/hogwash/blob/master/data/synchronous_genotype_transition.png)
+3. Synchronicity of genotype transition and phenotype transitions with the null distribution generated from the permutations.  
+![](https://github.com/katiesaund/hogwash/blob/master/data/synchronous_null_distribution.png)
 
 ##### For Convergence test only: 
 Phenotype presence or absence. 1 (dark green) = present.  0 (light green) = absent. -1 (white) = NA. NA indicates that the edge is low confidence and therefore cannot be characterized as either present or absent. 
 
 For each significant locus three plots are created: 
 
-1. Phenotype ancestral reconstruction
+1. Phenotype ancestral reconstruction  
 ![](https://github.com/katiesaund/hogwash/blob/master/data/phenotype_binary_reconstruction.png)
-2. Genotype transition  
+2. Genotype transition   
 ![](https://github.com/katiesaund/hogwash/blob/master/data/convergence_genotype_reconstruction.png)
-3. Convergence of genotype transition (0 $rightarrow; 1) and phenotype presence (1) with the null distribution generated from the permutation. 
+3. Convergence of genotype transition (0 $rightarrow; 1) and phenotype presence (1) with the null distribution generated from the permutations.  
 ![](https://github.com/katiesaund/hogwash/blob/master/data/convergence_null_distribution.png)
 
 
