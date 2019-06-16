@@ -23,9 +23,9 @@ hogwash(pheno,
         group_genotype_key = NULL)
 ```
 
-`pheno` Phenotype - must be provided by the user   
-`geno` Genotype - must be provided by the user 
-`tree` Phylogenetic tree - must be provided by the user 
+`pheno` Phenotype - must be provided by the user    
+`geno` Genotype - must be provided by the user  
+`tree` Phylogenetic tree - must be provided by the user  
 `file_name` Prefix for both the .pdf and .rda output files  
 `dir` Directory in which to save the output files
 `perm` Number of permutations to run  
