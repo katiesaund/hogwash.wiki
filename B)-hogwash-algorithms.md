@@ -53,6 +53,8 @@ Genotype transitions are defined as any edge where the parent node and child nod
 | Non-transition | wild type (0) | wild type (0) |  
 | Non-transition | mutant (1) | mutant (1) |  
 
+![](https://github.com/katiesaund/hogwash/blob/master/data/both_transition_edges.png)
+
 The absolute value of the phenotype change on each edge is measured. Then the distributions of the delta phenotype on genotype transition edges versus non-transition edges are compared.  
 
 ![continuous algorithm](https://github.com/katiesaund/hogwash/blob/master/data/continuous_algorithm_demo.png)
@@ -73,6 +75,8 @@ Transition edges are defined as in (1.) but phenotypes, which are now binary, ar
 | Non-transition | wild type (0) | wild type (0) |  
 | Non-transition | mutant (1) | mutant (1) |  
 
+![](https://github.com/katiesaund/hogwash/blob/master/data/both_transition_edges.png)
+
 ## 3. Convergence test (input: binary phenotype)
 ### Does the genotype transition from wild type to mutant more often than expected by chance on edges where the phenotype is present than where the phenotype is absent?  
 This test is my implementation of the PhyC algorithm described in [Farhat et al.’s 2013 Nature genetics paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3887553/). If a genotype mutates more often on edges with the phenotypic trait of interest, there is a positive correlation between the genotype mutation and the phenotype. This approach controls for population structure by requiring the overlap of the phenotype with the genotype transition, rather than the overlap of the phenotype presence with genotype presence. 
@@ -89,6 +93,9 @@ Edges definitions are as follows:
 | Other | mutant (1) | wild type (0) |  
 | Other | wild type (0) | wild type (0) |  
 | Other | mutant (1) | mutant (1) | 
+
+![](https://github.com/katiesaund/hogwash/blob/master/data/0_to_1_transition_edge.png)
+
 
 | Phenotype edge type | Phenotype **edge** value |   
 |-|-|
