@@ -2,7 +2,9 @@
 
 ## All three tests: 
 Each test will return a .pdf with at least a manhattan plot of the genetic loci (x-axis) vs. the -ln(p-value) (y-axis). The horizontal red line is the threshold for significance, with significant loci appearing above the line. Only significant loci will be labeled.  
-
+  
+![](https://github.com/katiesaund/hogwash/blob/master/data/2019-06-16_fqR_roary_convergence_test.png)
+  
 ## Binary phenotype test output
 In cases where at least two loci were significant a heatmap will be created. Each column is a named genotype. Each row corresponds to an edge on the tree. The heatmap describes the genotype by edge. 1 (black) = transition edge. 0 (white) = non-transition edge. NA (grey) = low confidence (neither transition nor non-transition edge). 
 There are either 3-4 annotations: 
