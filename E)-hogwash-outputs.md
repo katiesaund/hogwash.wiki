@@ -45,7 +45,17 @@ Phenotype presence or absence. 1 (dark green) = present.  0 (light green) = abse
 
 # .rda file
 This rdata file contains multiple types of data objects. 
-## Continuous phenotype output
+## Continuous phenotype output (Continuous Test)
+`object$genotype_transition_edge_matrix` Rows correspond to tree edges. Columns correspond to tested genotypes. Encoding: 0 == not a transition edge, 1 == transition edge, NA == low confidence edge. 
+`object$phenotype_transition_edge_matrix` Rows correspond to tree edges. Values are the absolute change in the phenotype on that tree edge. 
+`object$delta_pheno_table` A list of names matrices. Each tested genotype has a matrix that describes the sum of the absolute value in phenotype change on each of the following types of tree edges: genotype 0 -> 1, genotype 1 -> 0, and no change in genotype (either 0 -> 0 or 1 -> 1). 
+Example:  
+ 
+| | sum(\|delta_phenotype\|) |
+| - | - |
+|geno_parent_0_child_1  |                 0.88|
+|geno_parent_1_child_0  |                 0.00|
+|geno_no_change |                        80.08|
 
 ## Binary phenotype output (both Synchronous & Convergence Test) 
 `object$log` A description of your R environment  
@@ -53,9 +63,9 @@ This rdata file contains multiple types of data objects.
 `object$contingency_table_recon` A list of matrices. Each tested genotype has a corresponding contingency table that records relationship between the genotype presence/absence and the phenotype presence/absence on each tree edge.   
 `object$hit_pvals` The FDR corrected p-value for each genotype tested.   
 `object$sig_pvals` The FDR corrected p-value for only genotypes significantly associated with the genotype.  
-`object$original_high_confidence_trasition_edges` A list of numeric vectors. Each vector corresponds to the a tested genotype. The vectors are ordered by tree edges. High confidence genotype transition edges are indicated by 1, low confidence by 0.  
-`object$original_num_high_confidence_trasition_edges` Named numeric vector with the total number of high confidence genotype transition edges for the respective genotype.  
-`object$original_dropped_genotypes` A character vector with the names of genotypes removed from testing because they did not have at least two high confidence genotype transition edges.  
+`object$high_confidence_trasition_edges` A list of numeric vectors. Each vector corresponds to the a tested genotype. The vectors are ordered by tree edges. High confidence genotype transition edges are indicated by 1, low confidence by 0.  
+`object$num_high_confidence_trasition_edges` Named numeric vector with the total number of high confidence genotype transition edges for the respective genotype.  
+`object$dropped_genotypes` A character vector with the names of genotypes removed from testing because they did not have at least two high confidence genotype transition edges.  
 
 
 
