@@ -4,8 +4,31 @@
 Each test will return a .pdf with at least a manhattan plot of the genetic loci (x-axis) vs. the -ln(p-value) (y-axis). The horizontal red line is the threshold for significance, with significant loci appearing above the line. Only significant loci will be labeled.  
   
 ![](https://github.com/katiesaund/hogwash/blob/master/data/2019-06-16_fqR_roary_convergence_test.png)
+
+## Continuous test output plots: for only significant hits
+### Phenotype
+The ancestral reconstruction of the continuous phenotype. 
+![ancestral reconstruction of continuous phenotype](https://github.com/katiesaund/hogwash/blob/master/data/continuous_phenotype_ancestral_reconstruction.png)
+
+### Genotype
+Ancestral reconstruction of the genotype on the tree and the tree with the transition edges identified. 
+![genotype transition tree](https://github.com/katiesaund/hogwash/blob/master/data/Genotype_transitions.png)
+
+### Change in phenotype on each edge. 
+4 plots to describe the change of phenotype on tree edges.
+
+1. Histogram of phenotype change on all tree edges and only on high confidence edges.  
+2. Histogram of the absolute value in the change of the phenotype on genotype transition edges vs. genotype non-transition edges.  
+![histogram](https://github.com/katiesaund/hogwash/blob/master/data/delta_phenotype_by_edge_type.png)
+3. Histogram of the raw value in the change of the phenotype on genotype transition edges vs. genotype non-transition edges. 
+4. The observed KS test statistic with the null distribution of KS test statistics derived from the permutations.  
+![KS null distribution](https://github.com/katiesaund/hogwash/blob/master/data/KS_null_distribution.png)
+
+### 
+In cases where at least two loci were significant a heatmap will be created. Each column is a named genotype. Each row corresponds to an edge on the tree. The heatmap describes the genotype by edge. 1 (black) = transition edge. 0 (white) = non-transition edge. NA (grey) = low confidence (neither transition nor non-transition edge).  
+![](https://github.com/katiesaund/hogwash/blob/master/data/ordered_by_tree_edge.png)
   
-## Binary phenotype test output
+## Binary phenotype test output plots
 In cases where at least two loci were significant a heatmap will be created. Each column is a named genotype. Each row corresponds to an edge on the tree. The heatmap describes the genotype by edge. 1 (black) = transition edge. 0 (white) = non-transition edge. NA (grey) = low confidence (neither transition nor non-transition edge). 
 There are either 3-4 annotations: 
 Column annotations
