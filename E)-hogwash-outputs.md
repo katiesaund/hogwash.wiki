@@ -47,8 +47,15 @@ Phenotype presence or absence. 1 (dark green) = present.  0 (light green) = abse
 This rdata file contains multiple types of data objects. 
 ## Continuous phenotype output
 
-## Binary phenotype output
-### Synchronous .rda
-### Convergence .rda
+## Binary phenotype output (both Synchronous & Convergence Test) 
+`object$log` A description of your R environment
+`object$convergence_not_possible_genotypes` A character vector with the names of genotypes excluded from both ancestral reconstruction and testing. These genotypes were excluded because either the genotype was absent in all or all but 1 samples or was present in all or all but 1 sample. 
+`object$contingency_table_recon` A list of matrices. Each tested genotype has a corresponding contingency table that records relationship between the genotype presence/absence and the phenotype presence/absence on each tree edge. 
+`object$hit_pvals` The FDR corrected p-value for each genotype tested. 
+`object$sig_pvals` The FDR corrected p-value for only genotypes significantly associated with the genotype. 
+`object$original_high_confidence_trasition_edges` A list of numeric vectors. Each vector corresponds to the a tested genotype. The vectors are ordered by tree edges. High confidence genotype transition edges are indicated by 1, low confidence by 0. 
+`object$original_num_high_confidence_trasition_edges` Named numeric vector with the total number of high confidence genotype transition edges for the respective genotype. 
+`object$original_dropped_genotypes` A character vector with the names of genotypes removed from testing because they did not have at least two high confidence genotype transition edges. 
+
 
 
