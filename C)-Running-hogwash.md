@@ -17,11 +17,11 @@ hogwash(pheno,
 `pheno` Phenotype   
 `geno` Genotype  
 `tree` Phylogenetic tree  
-`file_name` Prefix .pdf and .rda output files  
-`dir` Directory to save output files in  
+`file_name` Prefix for both the .pdf and .rda output files  
+`dir` Directory in which to save the output files
 `perm` Number of permutations to run  
 `fdr` False discovery rate  
 `bootstrap` Lowest value bootstrap value to consider a tree edge to be high confidence  
-`group_genotype_key` Key to put disaggregated genotypes into biologically meaningful groups  
+`group_genotype_key` Key to put genotypes into biologically meaningful groups  
   
 See the next page for detailed descriptions of inputs.  
