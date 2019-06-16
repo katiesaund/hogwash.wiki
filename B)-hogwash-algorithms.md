@@ -28,6 +28,12 @@ Given a phylogenetic tree and trait for each tree tip an ancestral reconstructio
 Binary phenotype: 
 ![ancestral reconstruction](https://github.com/katiesaund/hogwash/blob/master/data/ancestral_reconstruction.png)
 
+In this ancestral reconstruction we infer that antibiotic resistance evolved three separate times: 
+
+1. Ancestor to t1 & t9
+2. Ancestor to t7
+3. Ancestor to t2 & t6 
+  
 ### Confidence
 A tree edge is excluded from analysis if it: 
 * has low bootstrap support (< 70%),
