@@ -1,8 +1,15 @@
 # hogwash(): The only function you need to know
 
+If you haven't yet, install the package on your computer:  
+```
+install.packages("devtools")
+devtools::install_github("katiesaund/hogwash")
+```
+
 The hogwash function with default values included.  
   
 ```
+library(hogwash)
 hogwash(pheno, 
         geno,  
         tree,      
