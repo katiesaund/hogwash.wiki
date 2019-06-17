@@ -41,7 +41,7 @@ See the next page for detailed descriptions of inputs.
 ```
 library(hogwash)
 phenotype <- hogwash::growth
-genotype <- hogwash::genotype
+genotype <- hogwash::snp_genotype
 tree <- hogwash::tree
 
 hogwash(pheno = phenotype, 
@@ -53,7 +53,7 @@ hogwash(pheno = phenotype,
 ```
 library(hogwash)
 phenotype <- hogwash::growth
-genotype <- hogwash::genotype
+genotype <- hogwash::snp_genotype
 tree <- hogwash::tree
 key <- hogwash::snp_gene_key
 
@@ -68,7 +68,7 @@ hogwash(pheno = phenotype,
 ```
 library(hogwash)
 phenotype <- hogwash::antibiotic_resistance
-genotype <- hogwash::genotype
+genotype <- hogwash::snp_genotype
 tree <- hogwash::tree
 
 hogwash(pheno = phenotype, 
@@ -80,7 +80,7 @@ hogwash(pheno = phenotype,
 ```
 library(hogwash)
 phenotype <- hogwash::antibiotic_resistance
-genotype <- hogwash::genotype
+genotype <- hogwash::snp_genotype
 tree <- hogwash::tree
 key <- hogwash::snp_gene_key
 
