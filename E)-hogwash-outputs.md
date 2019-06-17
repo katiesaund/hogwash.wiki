@@ -89,7 +89,11 @@ This rdata file contains multiple types of data objects.
 - `object$high_confidence_trasition_edges` A list of numeric vectors. Each vector corresponds to the a tested genotype. The vectors are ordered by tree edges. High confidence genotype transition edges are indicated by 1, low confidence by 0.  
 - `object$num_high_confidence_trasition_edges` Named numeric vector with the total number of high confidence genotype transition edges for the respective genotype.  
 - `object$dropped_genotypes` A character vector with the names of genotypes removed from testing because they did not have at least two high confidence genotype transition edges.  
-- `object$genotype_transition_edge_matrix` Rows correspond to tree edges. Columns correspond to tested genotypes. Encoding: 0 == not a transition edge, 1 == transition edge where parent node is 0 and child node is 1, -1 == transition edge where parent node is 1 and child node is 0, and NA == low confidence edge.  
+- `object$genotype_transition_edge_matrix` Rows correspond to tree edges. Columns correspond to tested genotypes. Encoding: 
+  - 0 == not a transition edge  
+  - 1 == transition edge where parent node is 0 and child node is 1  
+  - -1 == transition edge where parent node is 1 and child node is 0  
+  - NA == low confidence edge     
 - `object$phenotype_transition_edge_matrix` Rows correspond to tree edges. Values are the absolute change in the phenotype on that tree edge.  
 - `object$delta_pheno_table` A list of names matrices. Each tested genotype has a matrix that describes the sum of the absolute value in phenotype change on each of the following types of tree edges: genotype 0 &rightarrow; 1, genotype 1 &rightarrow; 0, and no change in genotype (either 0 &rightarrow; 0 or 1 &rightarrow; 1).  
 Example:  
