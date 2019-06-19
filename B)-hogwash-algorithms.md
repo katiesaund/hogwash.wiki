@@ -38,7 +38,6 @@ From the ancestral reconstruction above we infer that antibiotic resistance evol
 A tree edge is excluded from analysis if it: 
 * has low bootstrap support (< 70%),
 * is very long (>10% of total tree edge length),
-* is not fully bifurcating, 
 * or has low ancestral reconstruction support (maximum likelihood < .875) from either the phenotype or genotype reconstruction. 
 
 ## 1. Continuous test (input: continuous phenotype)
