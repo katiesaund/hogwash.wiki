@@ -37,7 +37,8 @@ Genotype:
    
 ### Phylogenetic tree
 The phylogenetic tree should be rooted, but if not the tree will be rooted using the midpoint method. The tree must be fully bifurcating. I recommend building your phylogenetic tree with an outgroup, root using the outgroup, and then remove the outgroup prior to running hogwash. 
-![phylogenetic tree](https://github.com/katiesaund/hogwash/data/tree_for_wiki.jpg)
+![phylogenetic tree](https://github.com/katiesaund/hogwash/blob/master/data/tree_for_wiki.jpg)  
+  
 
 ## Optional data
 ### Grouping genotypes key
