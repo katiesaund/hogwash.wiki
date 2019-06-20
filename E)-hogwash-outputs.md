@@ -88,7 +88,7 @@ This rdata file contains multiple types of data objects.
 - `hogwash_continuous$sig_pvals` The FDR corrected p-value for only genotypes significantly associated with the genotype.  
 - `hogwash_continuous$high_confidence_trasition_edges` A list of numeric vectors. Each vector corresponds to the a tested genotype. The vectors are ordered by tree edges. High confidence genotype transition edges are indicated by 1, low confidence by 0.  
 - `hogwash_continuous$num_high_confidence_trasition_edges` Named numeric vector with the total number of high confidence genotype transition edges for the respective genotype.  
-- `chogwash_ontinuous$dropped_genotypes` A character vector with the names of genotypes removed from testing because they did not have at least two high confidence genotype transition edges.  
+- `hogwash_continuous$dropped_genotypes` A character vector with the names of genotypes removed from testing because they did not have at least two high confidence genotype transition edges.  
 - `hogwash_continuous$genotype_transition_edge_matrix` Rows correspond to tree edges. Columns correspond to tested genotypes. Encoding: 
   - 0 == not a transition edge  
   - 1 == transition edge where parent node is 0 and child node is 1  
