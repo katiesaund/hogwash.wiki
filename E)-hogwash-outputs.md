@@ -82,20 +82,20 @@ For each significant locus three plots are created:
 # .rda file
 This rdata file contains multiple types of data objects. 
 ## Continuous phenotype output (Continuous Test) 
-- `object$log` A description of your R environment  
-- `object$convergence_not_possible_genotypes` A character vector with the names of genotypes excluded from both ancestral reconstruction and testing. These genotypes were excluded because either the genotype was absent in all or all but 1 samples or was present in all or all but 1 sample.  
-- `object$hit_pvals` The FDR corrected p-value for each genotype tested.   
-- `object$sig_pvals` The FDR corrected p-value for only genotypes significantly associated with the genotype.  
-- `object$high_confidence_trasition_edges` A list of numeric vectors. Each vector corresponds to the a tested genotype. The vectors are ordered by tree edges. High confidence genotype transition edges are indicated by 1, low confidence by 0.  
-- `object$num_high_confidence_trasition_edges` Named numeric vector with the total number of high confidence genotype transition edges for the respective genotype.  
-- `object$dropped_genotypes` A character vector with the names of genotypes removed from testing because they did not have at least two high confidence genotype transition edges.  
-- `object$genotype_transition_edge_matrix` Rows correspond to tree edges. Columns correspond to tested genotypes. Encoding: 
+- `continuous$log` A description of your R environment  
+- `continuous$convergence_not_possible_genotypes` A character vector with the names of genotypes excluded from both ancestral reconstruction and testing. These genotypes were excluded because either the genotype was absent in all or all but 1 samples or was present in all or all but 1 sample.  
+- `continuous$hit_pvals` The FDR corrected p-value for each genotype tested.   
+- `continuous$sig_pvals` The FDR corrected p-value for only genotypes significantly associated with the genotype.  
+- `continuous$high_confidence_trasition_edges` A list of numeric vectors. Each vector corresponds to the a tested genotype. The vectors are ordered by tree edges. High confidence genotype transition edges are indicated by 1, low confidence by 0.  
+- `continuous$num_high_confidence_trasition_edges` Named numeric vector with the total number of high confidence genotype transition edges for the respective genotype.  
+- `continuous$dropped_genotypes` A character vector with the names of genotypes removed from testing because they did not have at least two high confidence genotype transition edges.  
+- `continuous$genotype_transition_edge_matrix` Rows correspond to tree edges. Columns correspond to tested genotypes. Encoding: 
   - 0 == not a transition edge  
   - 1 == transition edge where parent node is 0 and child node is 1  
   - -1 == transition edge where parent node is 1 and child node is 0  
   - NA == low confidence edge     
-- `object$phenotype_transition_edge_matrix` Rows correspond to tree edges. Values are the absolute change in the phenotype on that tree edge.  
-- `object$delta_pheno_table` A list of names matrices. Each tested genotype has a matrix that describes the sum of the absolute value in phenotype change on each of the following types of tree edges: genotype 0 &rightarrow; 1, genotype 1 &rightarrow; 0, and no change in genotype (either 0 &rightarrow; 0 or 1 &rightarrow; 1).  
+- `continuous$phenotype_transition_edge_matrix` Rows correspond to tree edges. Values are the absolute change in the phenotype on that tree edge.  
+- `continuous$delta_pheno_table` A list of names matrices. Each tested genotype has a matrix that describes the sum of the absolute value in phenotype change on each of the following types of tree edges: genotype 0 &rightarrow; 1, genotype 1 &rightarrow; 0, and no change in genotype (either 0 &rightarrow; 0 or 1 &rightarrow; 1).  
 Example:  
  
 | | sum(\|delta phenotype\|) |
@@ -105,17 +105,18 @@ Example:
 |geno_no_change |                        80.08|
 
 
-- `object$delta_pheno_list` A list of named lists. Each sublist corresponds to one tested genotype. The sublist has three numeric vectors: `$geno_parent_0_child_1`, `$geno_parent_1_child_0`, and `$geno_no_change.` Each value in the vector the is absolute value of phenotype change for an edge of that category. The edge values are not in any particular order. 
+- `continuous$delta_pheno_list` A list of named lists. Each sublist corresponds to one tested genotype. The sublist has three numeric vectors: `$geno_parent_0_child_1`, `$geno_parent_1_child_0`, and `$geno_no_change.` Each value in the vector the is absolute value of phenotype change for an edge of that category. The edge values are not in any particular order. 
 
 ## Binary phenotype output (both Synchronous & Convergence Test) 
+The prefix will be either synchronous or convergence, as appropriate. 
 
-- `object$log` A description of your R environment  
-- `object$convergence_not_possible_genotypes` A character vector with the names of genotypes excluded from both ancestral reconstruction and testing. These genotypes were excluded because either the genotype was absent in all or all but 1 samples or was present in all or all but 1 sample.  
-- `object$contingency_table` A list of matrices. Each tested genotype has a corresponding contingency table.  
+- `$log` A description of your R environment  
+- `$convergence_not_possible_genotypes` A character vector with the names of genotypes excluded from both ancestral reconstruction and testing. These genotypes were excluded because either the genotype was absent in all or all but 1 samples or was present in all or all but 1 sample.  
+- `$contingency_table` A list of matrices. Each tested genotype has a corresponding contingency table.  
   - Synchronous: Relationship between the genotype not/transition and phenotype not/transition on each tree edge.   
   - Continuous: Relationship between the genotype not/transition and phenotype presence/absence on each tree edge.   
-- `object$hit_pvals` The FDR corrected p-value for each genotype tested.   
-- `object$sig_pvals` The FDR corrected p-value for only genotypes significantly associated with the genotype.  
-- `object$high_confidence_trasition_edges` A list of numeric vectors. Each vector corresponds to the a tested genotype. The vectors are ordered by tree edges. High confidence genotype transition edges are indicated by 1, low confidence by 0.  
-- `object$num_high_confidence_trasition_edges` Named numeric vector with the total number of high confidence genotype transition edges for the respective genotype.  
-- `object$dropped_genotypes` A character vector with the names of genotypes removed from testing because they did not have at least two high confidence genotype transition edges.  
+- `$hit_pvals` The FDR corrected p-value for each genotype tested.   
+- `$sig_pvals` The FDR corrected p-value for only genotypes significantly associated with the genotype.  
+- `$high_confidence_trasition_edges` A list of numeric vectors. Each vector corresponds to the a tested genotype. The vectors are ordered by tree edges. High confidence genotype transition edges are indicated by 1, low confidence by 0.  
+- `$num_high_confidence_trasition_edges` Named numeric vector with the total number of high confidence genotype transition edges for the respective genotype.  
+- `$dropped_genotypes` A character vector with the names of genotypes removed from testing because they did not have at least two high confidence genotype transition edges.  
