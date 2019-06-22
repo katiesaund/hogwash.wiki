@@ -90,4 +90,4 @@ hogwash(pheno = phenotype,
         group_genotype_key = key)
 ```
 
-Next: the [hogwash inputs](https://github.com/katiesaund/hogwash/wiki/D)-hogwash-inputs).
+Next: the [hogwash inputs](https://github.com/katiesaund/hogwash/wiki/D\)-hogwash-inputs).
