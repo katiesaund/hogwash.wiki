@@ -66,3 +66,5 @@ The default value is 0.15.
   
 ## Bootstrap confidence threshold  
 The default value is 0.70 based on the value found in [Farhat et al’s 2013 Nature genetics paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3887553/).   
+
+Next: the [hogwash outputs](https://github.com/katiesaund/hogwash/wiki/E)-hogwash-outputs).
