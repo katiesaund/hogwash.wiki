@@ -10,3 +10,5 @@ And seminal bGWAS papers:
 * [2013: Genomic Analysis Identifies Targets of Convergent Positive Selection in Drug Resistant Mycobacterium tuberculosis by Farhat et al.](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3887553/)  which introduced the PhyC method which uses convergence to identify loci associated with antibiotic resistance in Mycobacterium tuberculosis. 
 * [2016: Genomic and functional analyses of Mycobacterium tuberculosis strains implicate ald in D-cycloserine resistance by Desjardins et al.](https://www.ncbi.nlm.nih.gov/pubmed/27064254) This paper has my favorite experimental validation of a putative bGWAS hit (see figure 4).
 * [2018: A phylogenetic method to perform genome-wide association studies in microbes that accounts for population structure and recombination by Collins & Didelot](https://www.ncbi.nlm.nih.gov/pubmed/29401456) TreeWAS is a powerful, easy to use R package with three different methods for performing bGWAS. 
+
+Next: the [hogwash algorithms](https://github.com/katiesaund/hogwash/wiki/B\)-hogwash-algorithms).
