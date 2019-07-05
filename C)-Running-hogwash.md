@@ -49,7 +49,7 @@ hogwash(pheno = phenotype,
         tree = tree)
 ```
 
-### Run both the Continuous Test while grouping SNPs into genes 
+### Run the Continuous Test while grouping SNPs into genes 
 ```
 library(hogwash)
 phenotype <- hogwash::growth
@@ -63,7 +63,7 @@ hogwash(pheno = phenotype,
         group_genotype_key = key)
 ```
 
-### Run both the Synchronous Test & the Convergence Test 
+### Run both the Synchronous Test & PhyC
 
 ```
 library(hogwash)
@@ -76,7 +76,7 @@ hogwash(pheno = phenotype,
         tree = tree)
 ```
 
-### Run both the Synchronous Test & the Convergence Test while grouping SNPs into genes 
+### Run both the Synchronous Test & PhyC while grouping SNPs into genes 
 ```
 library(hogwash)
 phenotype <- hogwash::antibiotic_resistance
