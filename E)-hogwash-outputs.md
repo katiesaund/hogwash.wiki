@@ -62,7 +62,7 @@ For each significant locus three plots are created:
 3. Synchronicity of genotype transition and phenotype transitions with the null distribution generated from the permutations.  
 ![](https://github.com/katiesaund/hogwash/blob/master/data/synchronous_null_distribution.png)
 
-##### Convergence Test: 
+##### PhyC: 
 
 * Phenotype presence or absence   
     * 1 (dark green) = present   
@@ -75,7 +75,7 @@ For each significant locus three plots are created:
 ![](https://github.com/katiesaund/hogwash/blob/master/data/phenotype_binary_reconstruction.png)
 2. Genotype transition   
 ![](https://github.com/katiesaund/hogwash/blob/master/data/convergence_genotype_reconstruction.png)
-3. Convergence of genotype transition (0 $rightarrow; 1) and phenotype presence (1) with the null distribution generated from the permutations.  
+3. Convergence of genotype transition (0 &rightarrow; 1) and phenotype presence (1) with the null distribution generated from the permutations.  
 ![](https://github.com/katiesaund/hogwash/blob/master/data/convergence_null_distribution.png)
 
 
@@ -107,8 +107,8 @@ Example:
 
 - `hogwash_continuous$delta_pheno_list` A list of named lists. Each sublist corresponds to one tested genotype. The sublist has three numeric vectors: `$geno_parent_0_child_1`, `$geno_parent_1_child_0`, and `hogwash_continuous$geno_no_change.` Each value in the vector the is absolute value of phenotype change for an edge of that category. The edge values are not in any particular order. 
 
-## Binary phenotype output (both Synchronous & Convergence Test) 
-The prefix will be either hogwash_synchronous or hogwash_convergence, as appropriate. 
+## Binary phenotype output (both Synchronous & PhyC) 
+The prefix will be either hogwash_synchronous or hogwash_phyc, as appropriate. 
 
 - `$log` A description of your R environment  
 - `$convergence_not_possible_genotypes` A character vector with the names of genotypes excluded from both ancestral reconstruction and testing. These genotypes were excluded because either the genotype was absent in all or all but 1 samples or was present in all or all but 1 sample.  
