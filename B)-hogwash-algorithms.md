@@ -3,7 +3,7 @@ This package reads in one phenotype (either continuous or binary), a matrix of b
 
 1. Continuous Test
 2. Synchronous Test
-3. Convergence Test 
+3. PhyC 
   
 Once a test finishes running it returns (i) p-values for all genotypes tested, (ii) a manhattan plot of those p-values; if any of the genotypes tested were significant associated with the phenotype after FDR correction it also returns (iii) a list of significant hits and (iv) figures of the genotype & phenotype reconstructions on the tree.  
 
@@ -76,9 +76,9 @@ Transition edges are defined as in (1.) but phenotypes, which are now binary, ar
 
 ![](https://github.com/katiesaund/hogwash/blob/master/data/both_transition_edges.png)
 
-## 3. Convergence test (input: binary phenotype)
+## 3. PhyC (input: binary phenotype)
 ### Does the genotype transition from wild type to mutant more often than expected by chance on edges where the phenotype is present than where the phenotype is absent?  
-This test is my implementation of the PhyC algorithm described in [Farhat et al.’s 2013 Nature genetics paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3887553/). If a genotype mutates more often on edges with the phenotypic trait of interest, there is a positive correlation between the genotype mutation and the phenotype. This approach controls for population structure by requiring the overlap of the phenotype with the genotype transition, rather than the overlap of the phenotype presence with genotype presence. 
+This test is my implementation of the PhyC algorithm* as described in [Farhat et al.’s 2013 Nature genetics paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3887553/). If a genotype mutates more often on edges with the phenotypic trait of interest, there is a positive correlation between the genotype mutation and the phenotype. This approach controls for population structure by requiring the overlap of the phenotype with the genotype transition, rather than the overlap of the phenotype presence with genotype presence. 
 
 The number of edges on the tree where both a genotype mutates (0 -> 1) and the phenotype is present occurs is calculated. Then a permutation test is run where the genotype mutations (0 -> 1) are randomized on the tree. The number of edges where the permuted genotype mutation (0 -> 1) coincides with the phenotype transition is recorded for each permutation, creating a null distribution. An empirical p-value is calculated based on the observed number of edges as compared to the null distribution. 
 
@@ -101,12 +101,14 @@ Edges definitions are as follows:
 | Present| mutant (1) |  
 | Absent | wild type (0) |  
 
+*Note: PhyC was originally implemented with Bonferroni multiple test correction, but this implementation uses False Discovery Rate. 
+
 ## Comparing the three tests: 
 
 |                  | Phenotype | Genotype | Question|  
 |---------------|----------------|---------------|-------------| 
 | Continuous | Continous. Absolute value of phenotype change on each edge.  | Transition edges: node unequal. Non-transition edges: nodes equal. | Does the phenotype change more than expected on genotype transition edges than on genotype non-transition edges?| 
 | Synchronous | Discrete. Transition edges: nodes unequal. Non-transition edges: nodes equal. | Transition edges: nodes unequal. Non-transition edges: nodes equal. | Do genotype transitions occur more often than expected on phenotype transition edges than on phenotype non-transition edges? |   
-| Convergence | Discrete. Ancestral reconstruction edge value: phenotype is 1 or 0. | Transition edges: parent node == 0 & child node == 1 | Does the genotype transition from wild type (0) to mutant (1) more often than expected by chance on phenotype present (1) edges than phenotype absent (0) edges? |  
+| PhyC | Discrete. Ancestral reconstruction edge value: phenotype is 1 or 0. | Transition edges: parent node == 0 & child node == 1 | Does the genotype transition from wild type (0) to mutant (1) more often than expected by chance on phenotype present (1) edges than phenotype absent (0) edges? |  
 
 Next: [running hogwash](https://github.com/katiesaund/hogwash/wiki/C\)-Running-hogwash).
