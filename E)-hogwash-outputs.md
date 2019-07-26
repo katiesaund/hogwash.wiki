@@ -89,7 +89,7 @@ This rdata file contains multiple types of data objects.
 - `hogwash_continuous$hi_confidence_trasition_edge` A list of numeric vectors. Each vector corresponds to the a tested genotype. The vectors are ordered by tree edges. High confidence genotype transition edges are indicated by 1, low confidence by 0.  
 - `hogwash_continuous$num_hi_conf_transition_edge` Named numeric vector with the total number of high confidence genotype transition edges for the respective genotype.  
 - `hogwash_continuous$dropped_genotypes` A character vector with the names of genotypes removed from testing because they did not have at least two high confidence genotype transition edges.  
-- `hogwash_continuous$genotype_transition_edge_matrix` Rows correspond to tree edges. Columns correspond to tested genotypes. Encoding: 
+- `hogwash_continuous$genotype_transition_edge` Matrix. Rows correspond to tree edges. Columns correspond to tested genotypes. Encoding: 
   - 0 == not a transition edge  
   - 1 == transition edge where parent node is 0 and child node is 1  
   - -1 == transition edge where parent node is 1 and child node is 0  
