@@ -94,7 +94,7 @@ This rdata file contains multiple types of data objects.
   - 1 == transition edge where parent node is 0 and child node is 1  
   - -1 == transition edge where parent node is 1 and child node is 0  
   - NA == low confidence edge     
-- `hogwash_continuous$phenotype_transition_edge_matrix` Rows correspond to tree edges. Values are the absolute change in the phenotype on that tree edge.  
+- `hogwash_continuous$phenotype_transition_edges` Matrix. Rows correspond to tree edges. Values are the absolute change in the phenotype on that tree edge.  
 - `hogwash_continuous$delta_pheno_table` A list of names matrices. Each tested genotype has a matrix that describes the sum of the absolute value in phenotype change on each of the following types of tree edges: genotype 0 &rightarrow; 1, genotype 1 &rightarrow; 0, and no change in genotype (either 0 &rightarrow; 0 or 1 &rightarrow; 1).  
 Example:  
  
