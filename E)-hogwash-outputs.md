@@ -83,7 +83,7 @@ For each significant locus three plots are created:
 This rdata file contains multiple types of data objects. 
 ## Continuous phenotype output (Continuous Test) 
 - `hogwash_continuous$log` A description of your R environment  
-- `hogwash_continuous$convergence_not_possible_genotypes` A character vector with the names of genotypes excluded from both ancestral reconstruction and testing. These genotypes were excluded because either the genotype was absent in all or all but 1 samples or was present in all or all but 1 sample.  
+- `hogwash_continuous$no_convergence_genotypes` A character vector with the names of genotypes excluded from both ancestral reconstruction and testing. These genotypes were excluded because either the genotype was absent in all or all but 1 samples or was present in all or all but 1 sample.  
 - `hogwash_continuous$hit_pvals` The FDR corrected p-value for each genotype tested.   
 - `hogwash_continuous$sig_pvals` The FDR corrected p-value for only genotypes significantly associated with the genotype.  
 - `hogwash_continuous$high_confidence_trasition_edges` A list of numeric vectors. Each vector corresponds to the a tested genotype. The vectors are ordered by tree edges. High confidence genotype transition edges are indicated by 1, low confidence by 0.  
@@ -111,7 +111,7 @@ Example:
 The prefix will be either hogwash_synchronous or hogwash_phyc, as appropriate. 
 
 - `$log` A description of your R environment  
-- `$convergence_not_possible_genotypes` A character vector with the names of genotypes excluded from both ancestral reconstruction and testing. These genotypes were excluded because either the genotype was absent in all or all but 1 samples or was present in all or all but 1 sample.  
+- `$no_convergence_genotypes` A character vector with the names of genotypes excluded from both ancestral reconstruction and testing. These genotypes were excluded because either the genotype was absent in all or all but 1 samples or was present in all or all but 1 sample.  
 - `$contingency_table` A list of matrices. Each tested genotype has a corresponding contingency table.  
   - Synchronous: Relationship between the genotype not/transition and phenotype not/transition on each tree edge.   
   - Continuous: Relationship between the genotype not/transition and phenotype presence/absence on each tree edge.   
