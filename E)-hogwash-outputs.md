@@ -86,8 +86,8 @@ This rdata file contains multiple types of data objects.
 - `hogwash_continuous$no_convergence_genotypes` A character vector with the names of genotypes excluded from both ancestral reconstruction and testing. These genotypes were excluded because either the genotype was absent in all or all but 1 samples or was present in all or all but 1 sample.  
 - `hogwash_continuous$hit_pvals` The FDR corrected p-value for each genotype tested.   
 - `hogwash_continuous$sig_pvals` The FDR corrected p-value for only genotypes significantly associated with the genotype.  
-- `hogwash_continuous$high_confidence_trasition_edges` A list of numeric vectors. Each vector corresponds to the a tested genotype. The vectors are ordered by tree edges. High confidence genotype transition edges are indicated by 1, low confidence by 0.  
-- `hogwash_continuous$num_high_confidence_trasition_edges` Named numeric vector with the total number of high confidence genotype transition edges for the respective genotype.  
+- `hogwash_continuous$hi_confidence_trasition_edge` A list of numeric vectors. Each vector corresponds to the a tested genotype. The vectors are ordered by tree edges. High confidence genotype transition edges are indicated by 1, low confidence by 0.  
+- `hogwash_continuous$num_hi_conf_transition_edge` Named numeric vector with the total number of high confidence genotype transition edges for the respective genotype.  
 - `hogwash_continuous$dropped_genotypes` A character vector with the names of genotypes removed from testing because they did not have at least two high confidence genotype transition edges.  
 - `hogwash_continuous$genotype_transition_edge_matrix` Rows correspond to tree edges. Columns correspond to tested genotypes. Encoding: 
   - 0 == not a transition edge  
@@ -117,6 +117,6 @@ The prefix will be either hogwash_synchronous or hogwash_phyc, as appropriate.
   - Continuous: Relationship between the genotype not/transition and phenotype presence/absence on each tree edge.   
 - `$hit_pvals` The FDR corrected p-value for each genotype tested.   
 - `$sig_pvals` The FDR corrected p-value for only genotypes significantly associated with the genotype.  
-- `$high_confidence_trasition_edges` A list of numeric vectors. Each vector corresponds to the a tested genotype. The vectors are ordered by tree edges. High confidence genotype transition edges are indicated by 1, low confidence by 0.  
-- `$num_high_confidence_trasition_edges` Named numeric vector with the total number of high confidence genotype transition edges for the respective genotype.  
+- `$hi_confidence_trasition_edge` A list of numeric vectors. Each vector corresponds to the a tested genotype. The vectors are ordered by tree edges. High confidence genotype transition edges are indicated by 1, low confidence by 0.  
+- `$num_hi_conf_transition_edge` Named numeric vector with the total number of high confidence genotype transition edges for the respective genotype.  
 - `$dropped_genotypes` A character vector with the names of genotypes removed from testing because they did not have at least two high confidence genotype transition edges.  
