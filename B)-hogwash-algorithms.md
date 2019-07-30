@@ -12,7 +12,7 @@ A unique feature of hogwash is the ability to organize genotypes into biological
 
 ### A note on nomenclature: 
 #### Talking about phylogenetic trees: 
-![phylogenetic tree](https://github.com/katiesaund/hogwash/blob/master/data/tree_with_nomenclature_for_wiki.png)
+![phylogenetic tree](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/tree_with_nomenclature_for_wiki.png)
   
 Nodes: bifurcation points   
 Tips: termini  
@@ -26,7 +26,7 @@ While convergent evolution and parallel evolution have specific meanings, those 
 Given a phylogenetic tree and trait for each tree tip an ancestral reconstruction is created wherein the value of the trait at each internal node is predicted. To learn more about the ancestral reconstruction tool please read the [ape::ace() documentation](https://www.rdocumentation.org/packages/ape/versions/5.3/topics/ace). Ancestral reconstruction for binary characters is performed with maximum likelihood and either an equal rates or all rates different model (the best model is chosen for each reconstruction).  
   
 Binary phenotype: 
-![ancestral reconstruction](https://github.com/katiesaund/hogwash/blob/master/data/ancestral_reconstruction.png)
+![ancestral reconstruction](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/ancestral_reconstruction.png)
 
 From the ancestral reconstruction above we infer that antibiotic resistance evolved three separate times: 
 
@@ -52,7 +52,7 @@ Genotype transitions are defined as any edge where the parent node and child nod
 | Non-transition | wild type (0) | wild type (0) |  
 | Non-transition | mutant (1) | mutant (1) |  
 
-![](https://github.com/katiesaund/hogwash/blob/master/data/both_transition_edges.png)
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/both_transition_edges.png)
 
 The absolute value of the phenotype change on each edge is measured. Then the distributions of the delta phenotype on genotype transition edges versus non-transition edges are compared.  
 
@@ -74,7 +74,7 @@ Transition edges are defined as in (1.) but phenotypes, which are now binary, ar
 | Non-transition | wild type (0) | wild type (0) |  
 | Non-transition | mutant (1) | mutant (1) |  
 
-![](https://github.com/katiesaund/hogwash/blob/master/data/both_transition_edges.png)
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/both_transition_edges.png)
 
 ## 3. PhyC (input: binary phenotype)
 ### Does the genotype transition from wild type to mutant more often than expected by chance on edges where the phenotype is present than where the phenotype is absent?  
@@ -93,7 +93,7 @@ Edges definitions are as follows:
 | Other | wild type (0) | wild type (0) |  
 | Other | mutant (1) | mutant (1) | 
 
-![](https://github.com/katiesaund/hogwash/blob/master/data/0_to_1_transition_edge.png)
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/0_to_1_transition_edge.png)
 
 
 | Phenotype edge type | Phenotype **edge** value |   
