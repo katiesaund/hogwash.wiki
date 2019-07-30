@@ -3,35 +3,35 @@
 ## All three tests: 
 Each test will return a .pdf with at least a manhattan plot of the genetic loci (x-axis) vs. the -ln(p-value) (y-axis). The horizontal red line is the threshold for significance, with significant loci appearing above the line. Only significant loci will be labeled.  
   
-![](https://github.com/katiesaund/hogwash/blob/master/data/2019-06-16_fqR_roary_convergence_test.png)
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/2019-06-16_fqR_roary_convergence_test.png)
 
 ## Continuous test output plots: for only significant hits
 ### Phenotype
 The ancestral reconstruction of the continuous phenotype. 
-![ancestral reconstruction of continuous phenotype](https://github.com/katiesaund/hogwash/blob/master/data/continuous_phenotype_ancestral_reconstruction.png)
+![ancestral reconstruction of continuous phenotype](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/continuous_phenotype_ancestral_reconstruction.png)
 
 ### Genotype
 Ancestral reconstruction of the genotype on the tree and the tree with the transition edges identified. 
-![genotype transition tree](https://github.com/katiesaund/hogwash/blob/master/data/Genotype_transitions.png)
+![genotype transition tree](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/Genotype_transitions.png)
 
 ### Change in phenotype on each edge. 
 4 plots to describe the change of phenotype on tree edges.
 
 1. Histogram of phenotype change on all tree edges and only on high confidence edges.  
 2. Histogram of the absolute value in the change of the phenotype on genotype transition edges vs. genotype non-transition edges.  
-![histogram](https://github.com/katiesaund/hogwash/blob/master/data/delta_phenotype_by_edge_type.png)
+![histogram](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/delta_phenotype_by_edge_type.png)
 3. Histogram of the raw value in the change of the phenotype on genotype transition edges vs. genotype non-transition edges. 
 4. The observed KS test statistic with the null distribution of KS test statistics derived from the permutations.  
-![KS null distribution](https://github.com/katiesaund/hogwash/blob/master/data/KS_null_distribution.png)
+![KS null distribution](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/KS_null_distribution.png)
 
 ### 
-In cases where at least two loci were significant a heatmap will be created. Each column is a named genotype. Each row corresponds to an edge on the tree. The heatmap describes the genotype by edge. 1 (black) = transition edge. 0 (white) = non-transition edge. NA (grey) = low confidence (neither transition nor non-transition edge).  
-![](https://github.com/katiesaund/hogwash/blob/master/data/ordered_by_tree_edge.png)
+In cases where at least two loci were significant a heat map will be created. Each column is a named genotype. Each row corresponds to an edge on the tree. The heat map describes the genotype by edge. 1 (black) = transition edge. 0 (white) = non-transition edge. NA (grey) = low confidence (neither transition nor non-transition edge).  
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/ordered_by_tree_edge.png)
   
 ## Binary phenotype test output plots
-In cases where at least two loci were significant a heatmap will be created. Each column is a named genotype. Each row corresponds to an edge on the tree.  
+In cases where at least two loci were significant a heat map will be created. Each column is a named genotype. Each row corresponds to an edge on the tree.  
 
-The heatmap describes the genotype by edge:  
+The heat map describes the genotype by edge:  
 
 - 1 (black) = transition edge  
 - 0 (white) = non-transition edge  
@@ -51,16 +51,16 @@ The heatmap describes the genotype by edge:
   * 0 (light green) = not a transition edge  
   * -1 (white) = NA. NA indicates that the edge is low confidence and therefore cannot be characterized as either transition or non-transition edge.  
 
-![heatmap summary](https://github.com/katiesaund/hogwash/blob/master/data/synchronous_grouped_genotype_summary_heatmap.png)
+![heat map summary](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/synchronous_grouped_genotype_summary_heatmap.png)
 
 For each significant locus three plots are created: 
 
 1. Phenotype transitions  
-![](https://github.com/katiesaund/hogwash/blob/master/data/synchronous_phenotype_transitio.png)  
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/synchronous_phenotype_transitio.png)  
 2. Genotype transitions  
-![](https://github.com/katiesaund/hogwash/blob/master/data/synchronous_genotype_transition.png)
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/synchronous_genotype_transition.png)
 3. Synchronicity of genotype transition and phenotype transitions with the null distribution generated from the permutations.  
-![](https://github.com/katiesaund/hogwash/blob/master/data/synchronous_null_distribution.png)
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/synchronous_null_distribution.png)
 
 ##### PhyC: 
 
@@ -72,11 +72,11 @@ For each significant locus three plots are created:
 For each significant locus three plots are created: 
 
 1. Phenotype ancestral reconstruction  
-![](https://github.com/katiesaund/hogwash/blob/master/data/phenotype_binary_reconstruction.png)
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/phenotype_binary_reconstruction.png)
 2. Genotype transition   
-![](https://github.com/katiesaund/hogwash/blob/master/data/convergence_genotype_reconstruction.png)
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/convergence_genotype_reconstruction.png)
 3. Convergence of genotype transition (0 &rightarrow; 1) and phenotype presence (1) with the null distribution generated from the permutations.  
-![](https://github.com/katiesaund/hogwash/blob/master/data/convergence_null_distribution.png)
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/convergence_null_distribution.png)
 
 
 # .rda file
