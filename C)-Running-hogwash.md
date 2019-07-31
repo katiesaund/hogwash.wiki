@@ -15,7 +15,7 @@ library(hogwash)
 hogwash(pheno, 
         geno,  
         tree,      
-        file_name = paste(Sys.Date(), "_hogwash", sep = ""),
+        file_name = Sys.Date(),
         dir = ".",
         perm = 10000,
         fdr = 0.15,
