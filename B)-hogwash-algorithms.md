@@ -56,7 +56,7 @@ Genotype transitions are defined as any edge where the parent node and child nod
 
 The absolute value of the phenotype change on each edge is measured. Then the distributions of the delta phenotype on genotype transition edges versus non-transition edges are compared.  
 
-![continuous algorithm](https://github.com/katiesaund/hogwash/blob/master/data/continuous_algorithm_demo.png)
+![continuous algorithm](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/continuous_algorithm_demo.png)
 Left panel: the delta phenotype is noticeably higher on transition edges (purple), suggesting an association between a change in the genotype and a change in the phenotype. Right panel: the two delta phenotype distributions are nearly identical, suggesting the genotype transitions are not associated with phenotype changes.    
 
 The two phenotype distributions are compared using a two-sample Kolmogorov–Smirnov (KS) test. The test's output, the KS test statistic, is recorded. Then a permutation test is performed wherein the classification of each edge as a genotype transition or non-transition edge is randomized. The KS test is repeated on the permuted data. An empirical p-value is calculated based on the observed vs. permuted KS test statistics. 
