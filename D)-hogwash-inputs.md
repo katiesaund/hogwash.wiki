@@ -42,10 +42,7 @@ The phylogenetic tree should be rooted. If the tree is not rooted, either:
 
 The tree must be fully bifurcating. I recommend building your phylogenetic tree with an outgroup, root using the outgroup, and then remove the outgroup prior to running hogwash. 
 
-
-```{r, echo = FALSE, out.width = "700px", }
-knitr::include_graphics("tree_with_nomenclature_for_wiki.png")
-```
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/tree_with_nomenclature_for_wiki.png"
 
 ## Optional data
 ### Grouping genotypes key
