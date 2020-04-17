@@ -3,7 +3,7 @@
 If you haven't yet, install the package on your computer:  
 ```
 install.packages("devtools")
-devtools::install_github("katiesaund/hogwash")
+devtools::install_github("katiesaund/hogwash", ref ="1.0.0")
 ```
 Once it's been installed once you only need to call `library(hogwash)` in order to use the package. 
 
@@ -20,7 +20,8 @@ hogwash(pheno,
         perm = 10000,
         fdr = 0.15,
         bootstrap = 0.70,
-        group_genotype_key = NULL)
+        group_genotype_key = NULL, 
+        test = "both")
 ```
 
 `pheno` Phenotype - must be provided by the user    
@@ -32,7 +33,8 @@ hogwash(pheno,
 `fdr` False discovery rate  
 `bootstrap` Lowest value bootstrap value to consider a tree edge to be high confidence  
 `group_genotype_key` Key to put genotypes into biologically meaningful groups  
-  
+  `test` Ignored for Continuous Test.
+
 See the next page for detailed descriptions of inputs.  
 
 ## Instructions to run example data on your computer: 
@@ -73,10 +75,11 @@ tree <- hogwash::tree
 
 hogwash(pheno = phenotype, 
         geno = genotype,  
-        tree = tree)
+        tree = tree, 
+        test = "both")
 ```
 
-### Run both the Synchronous Test & PhyC while grouping SNPs into genes 
+### Run just the Synchronous Test while grouping SNPs into genes 
 ```
 library(hogwash)
 phenotype <- hogwash::antibiotic_resistance
@@ -87,7 +90,23 @@ key <- hogwash::snp_gene_key
 hogwash(pheno = phenotype, 
         geno = genotype,  
         tree = tree,      
-        group_genotype_key = key)
+        group_genotype_key = key, 
+        test = "synchronous")
+```
+
+### Run just PhyC while grouping SNPs into genes 
+```
+library(hogwash)
+phenotype <- hogwash::antibiotic_resistance
+genotype <- hogwash::snp_genotype
+tree <- hogwash::tree
+key <- hogwash::snp_gene_key
+
+hogwash(pheno = phenotype, 
+        geno = genotype,  
+        tree = tree,      
+        group_genotype_key = key, 
+        test = "phyc")
 ```
 
 Next: the [hogwash inputs](https://github.com/katiesaund/hogwash/wiki/D\)-hogwash-inputs).
