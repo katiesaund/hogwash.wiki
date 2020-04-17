@@ -17,9 +17,7 @@ A unique feature of hogwash is the ability to organize genotypes into biological
 * Tips: termini  
 * Edges: the line defined by two adjacent nodes or a tip and the nearest node
 
-```{r, echo = FALSE, out.width = "700px"}
-knitr::include_graphics("tree_with_nomenclature_for_wiki.png")
-```
+![phylogenetic tree](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/tree_for_wiki.jpg) 
 
 #### Convergent evolution vs parallel evolution:
 While convergent evolution and parallel evolution have specific meanings, those definitions are often interchanged. For the purposes of this software package, I prefer to call all episodes of independent evolution of a trait "convergence." 
