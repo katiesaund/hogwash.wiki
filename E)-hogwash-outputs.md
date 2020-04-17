@@ -2,10 +2,7 @@
 
 Each test will return a .pdf with a Manhattan plot of the genetic loci (x-axis) vs. the -ln(_P_-value) (y-axis). The horizontal red line is the threshold for significance provided by the user, with significant loci appearing above the line.
   
-  
-```{r, echo = FALSE, out.width = "700px", }
-knitr::include_graphics("hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_manhattan.png")
-```
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_manhattan.png)
 
 Each test will may return a heatmap to show the relationship between the genotype transition edges and the phenotype (either presence, transitions, or |$\Delta$|). The heatmap is only generated if at least two loci were significant. Each column is a genotype. Each row corresponds to an edge on the tree.  
 
@@ -28,24 +25,18 @@ Row annotations:
     - Absent (white)  
     - Low confidence (grey)
 
-```{r, echo = FALSE, out.width = "700px", }
-knitr::include_graphics("hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_heatmap.png")
-```
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_heatmap.png)
 
 Each test returns the phenotype on the tree. PhyC plots the phenotype reconstruction. 
 
-```{r, echo = FALSE, out.width = "700px", }
-knitr::include_graphics("hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_phenotype.png")
-```
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_phenotype.png)
 
 ## Plots for just the significant hits
 Hogwash will return a page in the pdf for each genotype found to be significant. 
 
 The ancestral reconstruction of the continuous phenotype. 
 
-```{r, echo = FALSE, out.width = "700px", }
-knitr::include_graphics("hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_genotype.png")
-```
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_genotype.png)
 
 # .rda file
 This R data file contains multiple types of data objects. 
