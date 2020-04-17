@@ -5,30 +5,35 @@ This package reads in one phenotype (either continuous or binary), a matrix of b
 2. Synchronous Test
 3. PhyC 
   
-Once a test finishes running it returns (i) p-values for all genotypes tested, (ii) a manhattan plot of those p-values; if any of the genotypes tested were significant associated with the phenotype after FDR correction it also returns (iii) a list of significant hits and (iv) figures of the genotype & phenotype reconstructions on the tree.  
+Once a test finishes running it returns data to summarize the results, including a _P_-value for each tested genotype, and plots of the data.
 
 ### Grouping 
-A unique feature of hogwash is the ability to organize genotypes into biologically meaningful groups. Testing for an association between an individual SNP and a phenotype is quite stringent, but patterns may emerge when grouping together biologically related genotypes. For example, grouping together all variants (insertions, deletions and SNPs) within a gene or promoter region could allow the user to identify a particular gene as being associated with a phenotype while any individual variant within that gene may not have deep penetrance in the isolates being tested. Grouped genotypes could have increased power to identify convergent evolution because they captures larger trends in functional impact at the group level and reduce the multiple testing correction burden. Use cases for this method could be to group SNPs into genes, kmers or genes into pathways, etc... Each of the three tests can be run on disaggregated data or aggregated data with the inclusion of a grouping key which is described later on the inputs page. 
+A unique feature of hogwash is the ability to organize genotypes into biologically meaningful groups. Testing for an association between an individual SNP and a phenotype is quite stringent, but patterns may emerge when grouping together biologically related genotypes. For example, grouping together all variants (insertions, deletions and SNPs) within a gene or promoter region could allow the user to identify a particular gene as being associated with a phenotype while any individual variant within that gene may not have deep penetrance in the isolates being tested. Grouped genotypes could have increased power to identify convergent evolution because they captures larger trends in functional impact at the group level and reduce the multiple testing correction burden. Use cases for this method could be to group SNPs into genes, kmers or genes into pathways, etc... Each of the three tests can be run on disaggregated data or aggregated data with the inclusion of a grouping key which is described later. 
 
 ### A note on nomenclature: 
 #### Talking about phylogenetic trees: 
-![phylogenetic tree](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/tree_with_nomenclature_for_wiki.png)
-  
-Nodes: bifurcation points   
-Tips: termini  
-Edges: the line defined by two adjacent nodes or a tip and the nearest node
+
+* Nodes: bifurcation points   
+* Tips: termini  
+* Edges: the line defined by two adjacent nodes or a tip and the nearest node
+
+```{r, echo = FALSE, out.width = "700px"}
+knitr::include_graphics("tree_with_nomenclature_for_wiki.png")
+```
 
 #### Convergent evolution vs parallel evolution:
-While convergent evolution and parallel evolution have specific meanings, those definitions are often confused and hard to disentangle. I’ve found that the nuanced differences between convergent and parallel evolution are frequently lost in conversation. For the purposes of this software package, I prefer to call all episodes of independent evolution of a trait "convergence." 
+While convergent evolution and parallel evolution have specific meanings, those definitions are often interchanged. For the purposes of this software package, I prefer to call all episodes of independent evolution of a trait "convergence." 
 
 ## All tests start with ancestral reconstruction & confidence
 ### Ancestral reconstruction
 Given a phylogenetic tree and trait for each tree tip an ancestral reconstruction is created wherein the value of the trait at each internal node is predicted. To learn more about the ancestral reconstruction tool please read the [ape::ace() documentation](https://www.rdocumentation.org/packages/ape/versions/5.3/topics/ace). Ancestral reconstruction for binary characters is performed with maximum likelihood and either an equal rates or all rates different model (the best model is chosen for each reconstruction).  
   
 Binary phenotype: 
-![ancestral reconstruction](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/ancestral_reconstruction.png)
+```{r, echo = FALSE, out.width = "700px", }
+knitr::include_graphics("ancestral_reconstruction.png")
+```
 
-From the ancestral reconstruction above we infer that antibiotic resistance evolved three separate times: 
+From the ancestral reconstruction above we may infer that antibiotic resistance evolved three separate times: 
 
 1. Ancestor to t1 & t9
 2. Ancestor to t7
@@ -36,6 +41,7 @@ From the ancestral reconstruction above we infer that antibiotic resistance evol
   
 ### Confidence
 A tree edge is excluded from analysis if it: 
+
 * has low bootstrap support (default: < 70%),
 * is very long (>10% of total tree edge length),
 * or has low ancestral reconstruction support (maximum likelihood < .875) from either the phenotype or genotype reconstruction. 
@@ -52,18 +58,23 @@ Genotype transitions are defined as any edge where the parent node and child nod
 | Non-transition | wild type (0) | wild type (0) |  
 | Non-transition | mutant (1) | mutant (1) |  
 
-![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/both_transition_edges.png)
+```{r, echo = FALSE, out.width = "700px", }
+knitr::include_graphics("both_transition_edges.png")
+```
 
-The absolute value of the phenotype change on each edge is measured. Then the distributions of the delta phenotype on genotype transition edges versus non-transition edges are compared.  
+The absolute value of the phenotype change on each edge is measured. Then the distributions of the |$\Delta$| phenotype on genotype transition edges versus non-transition edges are compared.  
 
-![continuous algorithm](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/continuous_algorithm_demo.png)
-Left panel: the delta phenotype is noticeably higher on transition edges (purple), suggesting an association between a change in the genotype and a change in the phenotype. Right panel: the two delta phenotype distributions are nearly identical, suggesting the genotype transitions are not associated with phenotype changes.    
+```{r, echo = FALSE, out.width = "700px", }
+knitr::include_graphics("continuous_algorithm_demo.png")
+```
 
-The two phenotype distributions are compared using a two-sample Kolmogorov–Smirnov (KS) test. The test's output, the KS test statistic, is recorded. Then a permutation test is performed wherein the classification of each edge as a genotype transition or non-transition edge is randomized. The KS test is repeated on the permuted data. An empirical p-value is calculated based on the observed vs. permuted KS test statistics. 
+Left panel: the |$\Delta$| phenotype is noticeably higher on transition edges (purple), suggesting an association between a change in the genotype and a change in the phenotype. Right panel: the two |$\Delta$| phenotype distributions are nearly identical, suggesting the genotype transitions are not associated with phenotype changes.    
+
+The sum of |$\Delta$| phenotype on only genotype transition edges calculated. Then a permutation test is performed wherein the classification of each edge as a genotype transition or non-transition edge is randomized. The new sum of |$\Delta$| phenotype on the permuted genotype transition edges is calculated. An empirical _P_-value is calculated based on the observed vs. permuted sums.
 
 ## 2. Synchronous test (input: binary phenotype)
 ### Do genotype transitions occur more often than expected by chance on phenotype transition edges than on phenotype non-transition edges?
-This test is an extension of PhyC (see below), but with the goal of decreasing false positive by requiring more stringent association between the genotype and phenotype. The number of edges on the tree where both a genotype transition and phenotype transition occurs is calculated. Then a permutation test is run where the classification of edges as genotype transition edges are randomized on the tree. The number of edges where the permuted genotype transitions coincide with the phenotype transition is recorded for each permutation, creating a null distribution. An empirical p-value is calculated based on the observed number of edges as compared to the null distribution. 
+This test is an extension of PhyC (see below), but with the goal of requiring a more stringent association between the genotype and phenotype. The number of edges on the tree where both a genotype transition and phenotype transition occurs is calculated. Then a permutation test is run where the classification of edges as genotype transition edges are randomized on the tree. The number of edges where the permuted genotype transitions coincide with the phenotype transition is recorded for each permutation, creating a null distribution. An empirical _P_-value is calculated based on the observed number of edges as compared to the null distribution. 
 
 Transition edges are defined as in (1.) but phenotypes, which are now binary, are also classified in this way:
 
@@ -74,34 +85,42 @@ Transition edges are defined as in (1.) but phenotypes, which are now binary, ar
 | Non-transition | wild type (0) | wild type (0) |  
 | Non-transition | mutant (1) | mutant (1) |  
 
-![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/both_transition_edges.png)
+
+```{r, echo = FALSE, out.width = "700px", }
+knitr::include_graphics("both_transition_edges.png")
+```
 
 ## 3. PhyC (input: binary phenotype)
 ### Does the genotype transition from wild type to mutant more often than expected by chance on edges where the phenotype is present than where the phenotype is absent?  
 This test is my implementation of the PhyC algorithm* as described in [Farhat et al.’s 2013 Nature Genetics paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3887553/). If a genotype mutates more often on edges with the phenotypic trait of interest, there is a positive correlation between the genotype mutation and the phenotype. This approach controls for population structure by requiring the overlap of the phenotype with the genotype transition, rather than the overlap of the phenotype presence with genotype presence. 
 
-The number of edges on the tree where both a genotype mutates (0 -> 1) and the phenotype is present occurs is calculated. Then a permutation test is run where the genotype mutations (0 -> 1) are randomized on the tree. The number of edges where the permuted genotype mutation (0 -> 1) coincides with the phenotype transition is recorded for each permutation, creating a null distribution. An empirical p-value is calculated based on the observed number of edges as compared to the null distribution. 
+The number of edges on the tree where both a genotype mutates (0 &rightarrow; 1) and the phenotype is present occurs is calculated. Then a permutation test is run where the genotype mutations (0 &rightarrow; 1) are randomized on the tree. The number of edges where the permuted genotype mutation (0 &rightarrow; 1) coincides with the phenotype transition is recorded for each permutation, creating a null distribution. An empirical _P_-value is calculated based on the observed number of edges as compared to the null distribution. 
 
 Edges definitions are as follows: 
+
 * Genotype: the only genotype edges of interest are edges where a mutation appears. 
 * Phenotype: rather than consider changes in the phenotype, only consider the presence or absence of the phenotype on each edge. 
 
 | Genotype edge type | parent node value | child node value |   
 |-|-|-|
 | Transition | wild type (0) | mutant (1) |  
-| Other | mutant (1) | wild type (0) |  
-| Other | wild type (0) | wild type (0) |  
-| Other | mutant (1) | mutant (1) | 
-
-![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/0_to_1_transition_edge.png)
+| Non-transition | mutant (1) | wild type (0) |  
+| Non-transition | wild type (0) | wild type (0) |  
+| Non-transition | mutant (1) | mutant (1) | 
 
 
-| Phenotype edge type | Phenotype **edge** value |   
+| Phenotype edge type | Phenotype edge value |   
 |-|-|
 | Present| mutant (1) |  
 | Absent | wild type (0) |  
 
-*Note: PhyC was originally implemented with Bonferroni multiple test correction, but this implementation uses False Discovery Rate. 
+\*Note: Our implementation of PhyC has some changes from the original: 
+
+* PhyC was originally implemented with Bonferroni multiple test correction, but this implementation uses False Discovery Rate.
+* Hogwash reduces the multiple testing burden by testing only those genotype-phenotype pairs for which convergence is detectable; genotypes fewer than 2 transition edges are excluded and genotype-phenotype pairs with fewer than 2 edges where the genotype transition overlaps with phenotype presence are assigned a _P_-value of 1. 
+* Ancestral reconstruction for genotypes and phenotypes was performed using only maximum likelihood (the original PhyC used multiple approaches). 
+* Users only supply one phylogenetic tree to hogwash instead of three. 
+Largely, these changes were implemented to make hogwash fast and easy to use. 
 
 ## Comparing the three tests: 
 
