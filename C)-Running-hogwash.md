@@ -3,8 +3,9 @@
 If you haven't yet, install the package on your computer:  
 ```
 install.packages("devtools")
-devtools::install_github("katiesaund/hogwash", ref ="1.0.0")
+devtools::install_github("katiesaund/hogwash")
 ```
+
 Once it's been installed once you only need to call `library(hogwash)` in order to use the package. 
 
 
