@@ -135,6 +135,6 @@ We've constructed data such that 9 of the 13 tips of this tree have a variant wi
 ##### Post-ancestral reconstruction grouping 
 ![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/post_AR_geno_recon_and_trans.png)
 
-Using the same data, but grouping the variants together only after ancestral reconstruction we observe 9 genotype transition edges. The strength of the post-ancestral reconstruction method is in scenarios such as this, where functionally related variants but poorly penetrant variant occur in clonal populations. Post-ancestral reconstruction grouping is far slower than pre-ancestral reconstruction grouping as the ancestral reconstruction steps are rather slow. 
+Using the same data, but grouping the variants together only after ancestral reconstruction we observe 9 genotype transition edges. The strength of the post-ancestral reconstruction method is in scenarios such as this, where functionally related but poorly penetrant variants occur in clonal populations. Note that post-ancestral reconstruction grouping is far slower than pre-ancestral reconstruction grouping as the ancestral reconstruction step is rather slow. 
 
 Next: [running hogwash](https://github.com/katiesaund/hogwash/wiki/C\)-Running-hogwash).
