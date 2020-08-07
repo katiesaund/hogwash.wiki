@@ -19,6 +19,13 @@ Once a test finishes running it returns data to summarize the results, including
 #### Convergent evolution vs parallel evolution:
 While convergent evolution and parallel evolution have specific meanings, those definitions are often interchanged. For the purposes of this software package, I prefer to call all episodes of independent evolution of a trait "convergence." 
 
+#### What is convergence? 
+Convergence describes when a trait evolves independently multiple times on a tree. In this example we have a phenotype shown in black and pink (antibiotic sensitivity and resistance, respectively).
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/convergence_for_wiki.png) 
+In the left tree the phenotype evolves only once so there is no convergence. In the right tree the phenotype evolves four times and therefore is convergent. 
+
+Genotypes can also display convergence; in this example genomic variants are shown as colored stars. Consider the blue star variants. In the left tree the blue variants arise only once and therefore do not converge. In the right tree the blue star variants evolve four times and therefore converge. 
+
 ## All tests start with ancestral reconstruction & confidence
 ### Ancestral reconstruction
 Given a phylogenetic tree and trait for each tree tip an ancestral reconstruction is created wherein the value of the trait at each internal node is predicted. To learn more about the ancestral reconstruction tool please read the [ape::ace() documentation](https://www.rdocumentation.org/packages/ape/versions/5.3/topics/ace). Ancestral reconstruction for binary characters is performed with maximum likelihood and either an equal rates or all rates different model (the best model is chosen for each reconstruction).  
