@@ -124,5 +124,17 @@ The user can choose between two grouping methods: either pre- or post-ancestral 
 * Pre-ancestral reconstruction grouping occurs before the genotype ancestral states are inferred; genotypes are grouped and then ancestral reconstruction is performed. Pre-ar grouping is very fast, but is not as sensitive as post-ar grouping. This was the only grouping method in hogwash release 1.1.0.
 * Post-ar grouping occurs after the ancestral states and genotype transitions are determined for each individual (un-grouped) genotype. This method was the only grouping method in hogwash release 1.0.0. and is the default grouping method for release 1.2.0.
 
+To illustrate the differences between the two grouping methods compare the following scenarios: 
+
+
+##### Pre-ancestral reconstruction grouping 
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/pre_AR_geno_recon_and_trans.png)
+
+We've constructed data such that 9 of the 13 tips of this tree have a variant within GENE1. Each variant is unique, but all originate in GENE1. The variants are grouped together prior to ancestral reconstruction; as a result there are are only two genotype transition edges identified in the plot on the right. 
+
+##### Post-ancestral reconstruction grouping 
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/post_AR_geno_recon_and_trans.png)
+
+Using the same data, but grouping the variants together only after ancestral reconstruction we observe 9 genotype transition edges. The strength of the post-ancestral reconstruction method is in scenarios such as this, where functionally related variants but poorly penetrant variant occur in clonal populations. Post-ancestral reconstruction grouping is far slower than pre-ancestral reconstruction grouping as the ancestral reconstruction steps are rather slow. 
 
 Next: [running hogwash](https://github.com/katiesaund/hogwash/wiki/C\)-Running-hogwash).
