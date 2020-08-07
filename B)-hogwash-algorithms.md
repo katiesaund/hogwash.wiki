@@ -7,15 +7,6 @@ This package reads in one phenotype (either continuous or binary), a matrix of b
   
 Once a test finishes running it returns data to summarize the results, including a _P_-value for each tested genotype, and plots of the data.
 
-### Grouping 
-A unique feature of hogwash is the ability to organize genotypes into biologically meaningful groups. Testing for an association between an individual SNP and a phenotype is quite stringent, but patterns may emerge when grouping together biologically related genotypes. For example, grouping together all variants (insertions, deletions and SNPs) within a gene or promoter region could allow the user to identify a particular gene as being associated with a phenotype while any individual variant within that gene may not have deep penetrance in the isolates being tested. Grouped genotypes could have increased power to identify convergent evolution because they captures larger trends in functional impact at the group level and reduce the multiple testing correction burden. Use cases for this method could be to group SNPs into genes, kmers or genes into pathways, etc... Each of the three tests can be run on disaggregated data or aggregated data with the inclusion of a grouping key which is described later. 
-
-The user can choose between two grouping methods: either pre- or post-ancestral reconstruction grouping. 
-
-* Pre-ancestral reconstruction grouping occurs before the genotype ancestral states are inferred; genotypes are grouped and then ancestral reconstruction is performed. Pre-ar grouping is very fast, but is not as sensitive as post-ar grouping. This was the only grouping method in hogwash release 1.1.0.
-* Post-ar grouping occurs after the ancestral states and genotype transitions are determined for each individual (un-grouped) genotype. This method was the only grouping method in hogwash release 1.0.0. and is the default grouping method for release 1.2.0.
-
-
 ### A note on nomenclature: 
 #### Talking about phylogenetic trees: 
 
@@ -124,5 +115,14 @@ Largely, these changes were implemented to make hogwash fast and easy to use.
 | Continuous | Continous. Absolute value of phenotype change on each edge.  | Transition edges: node unequal. Non-transition edges: nodes equal. | Does the phenotype change more than expected on genotype transition edges than on genotype non-transition edges?| 
 | Synchronous | Discrete. Transition edges: nodes unequal. Non-transition edges: nodes equal. | Transition edges: nodes unequal. Non-transition edges: nodes equal. | Do genotype transitions occur more often than expected on phenotype transition edges than on phenotype non-transition edges? |   
 | PhyC | Discrete. Ancestral reconstruction edge value: phenotype is 1 or 0. | Transition edges: parent node == 0 & child node == 1 | Does the genotype transition from wild type (0) to mutant (1) more often than expected by chance on phenotype present (1) edges than phenotype absent (0) edges? |  
+
+### Grouping 
+A unique feature of hogwash is the ability to organize genotypes into biologically meaningful groups. Testing for an association between an individual SNP and a phenotype is quite stringent, but patterns may emerge when grouping together biologically related genotypes. For example, grouping together all variants (insertions, deletions and SNPs) within a gene or promoter region could allow the user to identify a particular gene as being associated with a phenotype while any individual variant within that gene may not have deep penetrance in the isolates being tested. Grouped genotypes could have increased power to identify convergent evolution because they captures larger trends in functional impact at the group level and reduce the multiple testing correction burden. Use cases for this method could be to group SNPs into genes, kmers or genes into pathways, etc... Each of the three tests can be run on disaggregated data or aggregated data with the inclusion of a grouping key which is described later. 
+
+The user can choose between two grouping methods: either pre- or post-ancestral reconstruction grouping. 
+
+* Pre-ancestral reconstruction grouping occurs before the genotype ancestral states are inferred; genotypes are grouped and then ancestral reconstruction is performed. Pre-ar grouping is very fast, but is not as sensitive as post-ar grouping. This was the only grouping method in hogwash release 1.1.0.
+* Post-ar grouping occurs after the ancestral states and genotype transitions are determined for each individual (un-grouped) genotype. This method was the only grouping method in hogwash release 1.0.0. and is the default grouping method for release 1.2.0.
+
 
 Next: [running hogwash](https://github.com/katiesaund/hogwash/wiki/C\)-Running-hogwash).
