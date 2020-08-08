@@ -4,7 +4,7 @@ Each test will return a .pdf with a Manhattan plot of the genetic loci (x-axis) 
   
 ![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_manhattan.png)
 
-Each test will may return a heatmap to show the relationship between the genotype transition edges and the phenotype (either presence, transitions, or |$\Delta$|). The heatmap is only generated if at least two loci were significant. Each column is a genotype. Each row corresponds to an edge on the tree.  
+Each test will may return a heatmap to show the relationship between the genotype transition edges and the phenotype (either presence, transitions, or |Δ|). The heatmap is only generated if at least two loci were significant. Each column is a genotype. Each row corresponds to an edge on the tree.  
 
 The heat map describes the genotype by edge: 
 
@@ -55,11 +55,11 @@ The prefix will be either hogwash_synchronous or hogwash_phyc, as appropriate.
 - `$num_hi_conf_transition_edge` Named numeric vector with the total number of high confidence genotype transition edges for the respective genotype.  
 - `$dropped_genotypes` A character vector with the names of genotypes removed from testing because they did not have at least two high confidence genotype transition edges.  
 - `$convergence`
-  - `$epsilon` The $\varepsilon$ value for each genotype-phenotype pair.  
-  - `$pheno_beta` $\beta_{phenotype}$
-  - `$geno_beta` $\beta_{genotype}$ for each genotype tested.
+  - `$epsilon` The ε value for each genotype-phenotype pair.  
+  - `$pheno_beta` β<sub>phenotype</sub>
+  - `$geno_beta` β<sub>genotype</sub> for each genotype tested.
   - `$num_hi_conf_edges` Number of high confidence edges for each genotype-phenotype pair.
-  - `$intersection` $\beta_{phenotype} \cap  \beta_{phenotype}$ for each genotype-phenotype pair.
+  - `$intersection` ∑β<sub>phenotype</sub> ∧ β<sub>genotype</sub> for each genotype-phenotype pair.
 
 ## Continuous phenotype output (Continuous Test) 
 - `hogwash_continuous$log` A description of your R environment  
@@ -80,7 +80,7 @@ The prefix will be either hogwash_synchronous or hogwash_phyc, as appropriate.
 - `hogwash_continuous$delta_pheno_table` A list of names matrices. Each tested genotype has a matrix that describes the sum of the absolute value in phenotype change on each of the following types of tree edges: genotype 0 &rightarrow; 1, genotype 1 &rightarrow; 0, and no change in genotype (either 0 &rightarrow; 0 or 1 &rightarrow; 1).  
 Example:  
  
-| | sum(\|$\Delta$\| phenotype\) |
+| | sum(\|Δphenotype\) |
 | - | - |
 |geno_parent_0_child_1  |                 0.88|
 |geno_parent_1_child_0  |                 0.00|
@@ -88,8 +88,8 @@ Example:
  
 - `hogwash_continuous$delta_pheno_list` A list of named lists. Each sublist corresponds to one tested genotype. The sublist has three numeric vectors: `$geno_parent_0_child_1`, `$geno_parent_1_child_0`, and `hogwash_continuous$geno_no_change.` Each value in the vector the is absolute value of phenotype change for an edge of that category. The edge values are not in any particular order. 
 - `$convergence`
-  - `$epsilon` The $\varepsilon$ for each genotype-phenotype pair.  
-  - `$pheno_beta` $\beta_{phenotype}$ for each genotype-phenotype pair.
-  - `$geno_beta` $\beta_{genotype}$ for each genotype tested.
+  - `$epsilon` The ε for each genotype-phenotype pair.  
+  - `$pheno_beta` β<sub>phenotype</sub> for each genotype-phenotype pair.
+  - `$geno_beta` β<sub>genotype</sub> for each genotype tested.
   - `$num_hi_conf_edges` Number of high confidence edges for each genotype-phenotype pair.
-  - `$intersection` $\beta_{phenotype} \cap  \beta_{phenotype}$ for each genotype-phenotype pair.
+  - `$intersection` β<sub>genotype</sub><sup>T</sup>β<sub>phenotype</sub> for each genotype-phenotype pair.
