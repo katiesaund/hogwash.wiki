@@ -22,6 +22,7 @@ hogwash(pheno,
         fdr = 0.15,
         bootstrap = 0.70,
         group_genotype_key = NULL, 
+        grouping_method = "post-ar",
         test = "both")
 ```
 
@@ -34,7 +35,9 @@ hogwash(pheno,
 `fdr` False discovery rate  
 `bootstrap` Lowest value bootstrap value to consider a tree edge to be high confidence  
 `group_genotype_key` Key to put genotypes into biologically meaningful groups  
-  `test` Ignored for Continuous Test.
+`grouping_method` Either "post-ar" or "pre-ar". Ignored if group_genotype_key is not provided
+`test` Ignored for Continuous Test.
+
 
 See the next page for detailed descriptions of inputs.  
 
@@ -63,7 +66,8 @@ key <- hogwash::snp_gene_key
 hogwash(pheno = phenotype, 
         geno = genotype,  
         tree = tree,      
-        group_genotype_key = key)
+        group_genotype_key = key, 
+        grouping_method = "post-ar")
 ```
 
 ### Run both the Synchronous Test & PhyC
@@ -92,7 +96,8 @@ hogwash(pheno = phenotype,
         geno = genotype,  
         tree = tree,      
         group_genotype_key = key, 
-        test = "synchronous")
+        test = "synchronous", 
+        grouping_method = "post-ar")
 ```
 
 ### Run just PhyC while grouping SNPs into genes 
@@ -107,7 +112,8 @@ hogwash(pheno = phenotype,
         geno = genotype,  
         tree = tree,      
         group_genotype_key = key, 
-        test = "phyc")
+        test = "phyc", 
+        grouping_method = "post-ar")
 ```
 
 Next: the [hogwash inputs](https://github.com/katiesaund/hogwash/wiki/D\)-hogwash-inputs).
