@@ -64,7 +64,7 @@ The required structure of the grouping genotypes key data object is a matrix. Ea
 |SNP_6 | PATH_A |   
 
 ### Grouping method
-The user can select either "post-ar" or "pre-ar" as the preferred grouping method. The default is "post-ar". For more, please revisit the [grouping section](https://github.com/katiesaund/hogwash/wiki/B)-hogwash-algorithms)
+The user can select either "post-ar" or "pre-ar" as the preferred grouping method. The default is "post-ar". For more, please revisit the [grouping section](https://github.com/katiesaund/hogwash/wiki/B\)-hogwash-algorithms)
 
 ### Permutation number  
 The default value is 10,000.
