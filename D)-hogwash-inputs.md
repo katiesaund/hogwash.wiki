@@ -63,6 +63,9 @@ The required structure of the grouping genotypes key data object is a matrix. Ea
 |SNP_6 | GENE_D |   
 |SNP_6 | PATH_A |   
 
+### Grouping method
+The user can select either "post-ar" or "pre-ar" as the preferred grouping method. The default is "post-ar". For more, please revisit the [grouping section](https://github.com/katiesaund/hogwash/wiki/B)-hogwash-algorithms)
+
 ### Permutation number  
 The default value is 10,000.
   
@@ -71,5 +74,6 @@ The default value is 0.15.
   
 ### Bootstrap support value confidence threshold  
 The default value is 0.70 based on the value found in [Farhat et al’s 2013 Nature genetics paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3887553/). However, think carefully about the bootstrap confidence threshold you choose. For example, IQ-TREE is an increasingly popular method by which to create phylogenetic trees. The ultrafast bootstrap (UFBoot) support values are not the same as normal bootstrap support values. [UFBOOT support values are only considered high confidence for >= 0.95.](http://www.iqtree.org/doc/Frequently-Asked-Questions)
+
 
 Next: the [hogwash outputs](https://github.com/katiesaund/hogwash/wiki/E\)-hogwash-outputs).
