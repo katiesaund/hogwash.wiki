@@ -60,13 +60,7 @@ Genotype transitions are defined as any edge where the parent node and child nod
 
 ![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/both_transition_edges.png)
 
-The absolute value of the phenotype change on each edge is measured. Then the distributions of the |Δphenotype| on genotype transition edges versus non-transition edges are compared.  
-
-![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/continuous_algorithm_demo.png)
-
-Left panel: the |Δphenotype| is noticeably higher on transition edges (purple), suggesting an association between a change in the genotype and a change in the phenotype. Right panel: the two |Δphenotype| distributions are nearly identical, suggesting the genotype transitions are not associated with phenotype changes.    
-
-The sum of |Δphenotype| on only genotype transition edges calculated. Then a permutation test is performed wherein the classification of each edge as a genotype transition or non-transition edge is randomized. The new sum of |Δphenotype| on the permuted genotype transition edges is calculated. An empirical _P_-value is calculated based on the observed vs. permuted sums.
+The absolute value of the phenotype change on each edge is measured and scaled from 0 to 1. We calculate sum of |∆phenotype| on only the genotype transition edges. Then a permutation test is performed wherein the classification of each edge as a genotype transition or non-transition edge is randomized. The new sum of |Δphenotype| on the permuted genotype transition edges is calculated. An empirical _P_-value is calculated based on the observed vs. permuted sums.
 
 ## 2. Synchronous test (input: binary phenotype)
 ### Do genotype transitions occur more often than expected by chance on phenotype transition edges than on phenotype non-transition edges?
