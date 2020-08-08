@@ -59,7 +59,7 @@ The prefix will be either hogwash_synchronous or hogwash_phyc, as appropriate.
   - `$pheno_beta` β<sub>phenotype</sub>
   - `$geno_beta` β<sub>genotype</sub> for each genotype tested.
   - `$num_hi_conf_edges` Number of high confidence edges for each genotype-phenotype pair.
-  - `$intersection` ∑β<sub>phenotype</sub> ∧ β<sub>genotype</sub> for each genotype-phenotype pair.
+  - `$N` ∑β<sub>phenotype</sub><sup>∧</sup>β<sub>genotype</sub> for each genotype-phenotype pair.
 
 ## Continuous phenotype output (Continuous Test) 
 - `hogwash_continuous$log` A description of your R environment  
@@ -92,4 +92,4 @@ Example:
   - `$pheno_beta` β<sub>phenotype</sub> for each genotype-phenotype pair.
   - `$geno_beta` β<sub>genotype</sub> for each genotype tested.
   - `$num_hi_conf_edges` Number of high confidence edges for each genotype-phenotype pair.
-  - `$intersection` β<sub>genotype</sub><sup>T</sup>β<sub>phenotype</sub> for each genotype-phenotype pair.
+  - `$N` β<sub>genotype</sub><sup>T</sup>β<sub>phenotype</sub> for each genotype-phenotype pair.
