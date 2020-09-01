@@ -34,9 +34,14 @@ Each test returns the phenotype on the tree. PhyC plots the phenotype reconstruc
 ## Plots for just the significant hits
 Hogwash will return a page in the pdf for each genotype found to be significant. 
 
-The ancestral reconstruction of the continuous phenotype. 
+Genotype transition plot. 
 
 ![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_genotype.png)
+
+N<sub>PhyC</sub> null distribution with observed value. 
+
+![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_null_dist.png)
+
 
 # .rda file
 This R data file contains multiple types of data objects. 
