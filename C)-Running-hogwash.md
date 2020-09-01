@@ -1,4 +1,4 @@
-# hogwash(): The only function you need to know
+# hogwash()  
 
 If you haven't yet, install the package on your computer:  
 ```
@@ -114,6 +114,20 @@ hogwash(pheno = phenotype,
         group_genotype_key = key, 
         test = "phyc", 
         grouping_method = "post-ar")
+```
+
+# report_phylogenetic_signal()  
+Hogwash seems to perform better for phenotypes whose evolution more closely reflects white noise rather than a Brownian motion model of evolution. A phenotype that is characterized by white noise seems be unrelated to structure of the phylogenetic tree and could be a result of events like horizontal gene transfer. A phenotype that is characterized by Brownian motion model of evolution has values that closely reflect the structure of the phylogenetic tree. Please see the preprint for more details on Brownian motion vs. white noise. If you want to check the phylogenetic signal of your phenotype prior to running hogwash you can with the report_phylogenetic_signal_function(). 
+
+```
+library(hogwash)
+phenotype <- hogwash::growth
+tree <- hogwash::tree
+hogwash::report_phylogenetic_signal(phenotype, tree)
+```
+This will report the phylogenetic signal: 
+```
+[1] "The phenotype is modeled well by Brownian Motion; Pagel's lambda = 0.99993"
 ```
 
 Next: the [hogwash inputs](https://github.com/katiesaund/hogwash/wiki/D\)-hogwash-inputs).
