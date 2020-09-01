@@ -2,7 +2,7 @@
 
 Each test will return a .pdf with a Manhattan plot of the genetic loci (x-axis) vs. the -ln(_P_-value) (y-axis). The horizontal red line is the threshold for significance provided by the user, with significant loci appearing above the line.
   
-![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_manhattan.png)
+![](https://github.com/katiesaund/hogwash/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_manhattan.png)
 
 Each test will may return a heatmap to show the relationship between the genotype transition edges and the phenotype (either presence, transitions, or |Δ|). The heatmap is only generated if at least two loci were significant. Each column is a genotype. Each row corresponds to an edge on the tree.  
 
