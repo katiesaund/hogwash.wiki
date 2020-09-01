@@ -2,7 +2,7 @@
 
 Each test will return a .pdf with a Manhattan plot of the genetic loci (x-axis) vs. the -ln(_P_-value) (y-axis). The horizontal red line is the threshold for significance provided by the user, with significant loci appearing above the line.
   
-![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_manhattan.png){:height="1px"}
+<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_manhattan.png" width="500" >
 
 Each test will may return a heatmap to show the relationship between the genotype transition edges and the phenotype (either presence, transitions, or |Δ|). The heatmap is only generated if at least two loci were significant. Each column is a genotype. Each row corresponds to an edge on the tree.  
 
@@ -25,23 +25,23 @@ Row annotations:
     - Absent (white)  
     - Low confidence (grey)
 
-![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_heatmap.png)
+<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_heatmap.png" width="600" >
+
 
 Each test returns the phenotype on the tree. PhyC plots the phenotype reconstruction. 
 
-![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_phenotype.png)
+<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_phenotype.png" width="500" >
 
 ## Plots for just the significant hits
 Hogwash will return a page in the pdf for each genotype found to be significant. 
 
 Genotype transition plot. 
 
-![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_genotype.png)
+<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_genotype.png" width="500" >
 
 N<sub>PhyC</sub> null distribution with observed value. 
 
-![](https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_null_dist.png)
-
+<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_phyc_phyc_discrete_pheno_BM_tree_1_pheno_1_null_dist.png" width="500" >
 
 # .rda file
 This R data file contains multiple types of data objects. 
