@@ -29,14 +29,14 @@ hogwash(pheno,
 `pheno` Phenotype - must be provided by the user    
 `geno` Genotype - must be provided by the user  
 `tree` Phylogenetic tree - must be provided by the user  
-`file_name` Prefix for both the .pdf and .rda output files - must be a character string
-`dir` Directory in which to save the output files
+`file_name` Prefix for both the .pdf and .rda output files - must be a character string  
+`dir` Directory in which to save the output files  
 `perm` Number of permutations to run  
 `fdr` False discovery rate  
 `bootstrap` Lowest value bootstrap value to consider a tree edge to be high confidence  
 `group_genotype_key` Key to put genotypes into biologically meaningful groups  
-`grouping_method` Either "post-ar" or "pre-ar". Ignored if group_genotype_key is not provided
-`test` Ignored for Continuous Test.
+`grouping_method` Either "post-ar" or "pre-ar". Ignored if group_genotype_key is not provided  
+`test` Ignored for Continuous Test  
 
 
 See the next page for detailed descriptions of inputs.  
