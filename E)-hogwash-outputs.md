@@ -54,8 +54,9 @@ The prefix will be either hogwash_synchronous or hogwash_phyc, as appropriate.
 - `$contingency_table` A list of matrices. Each tested genotype has a corresponding contingency table.  
   - Synchronous: Relationship between the genotype not/transition and phenotype not/transition on each tree edge.   
   - Continuous: Relationship between the genotype not/transition and phenotype presence/absence on each tree edge.   
-- `$hit_pvals` The FDR corrected _P_-value for each genotype tested.   
-- `$sig_pvals` The FDR corrected _P_-value for only genotypes significantly associated with the genotype.  
+- `$hit_pvals` The -log FDR corrected _P_-value for each genotype tested.   
+- `$sig_pvals` The -log FDR corrected _P_-value for only genotypes significantly associated with the genotype.  
+- `$raw_pvals` The -log unadjusted _P_-value for each genotype tested (FDR not applied). 
 - `$hi_confidence_transition_edge` A list of numeric vectors. Each vector corresponds to the a tested genotype. The vectors are ordered by tree edges. High confidence genotype transition edges are indicated by 1, low confidence by 0.  
 - `$num_hi_conf_transition_edge` Named numeric vector with the total number of high confidence genotype transition edges for the respective genotype.  
 - `$dropped_genotypes` A character vector with the names of genotypes removed from testing because they did not have at least two high confidence genotype transition edges.  
