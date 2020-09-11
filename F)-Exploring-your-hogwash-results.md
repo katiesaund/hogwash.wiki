@@ -48,6 +48,6 @@ Contrast this to another genotype with far more high confidence tree edges; Sim1
 
 Here are those two genotypes highlighted on the P-value vs. Epsilon plot. 
 
-<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/poor_correlation_p_e_genotypes_of_interest.png" width="500" >
+<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/poor_correlation_p_e_genotypes_of_interest.png" width="700" >
 
 In effect, the restriction of the reconstruction to the tips of the tree and other very recent edges means that genotype transition edges may be found on only very short tree edges. As a result of these short edge length genotype transitions in addition to the presence some moderately long non-transition edges in the reconstruction the sampling method of the permutation step will result in a highly significant P-value for the genotype. 
