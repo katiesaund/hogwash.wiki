@@ -5,7 +5,8 @@ Example code to plot your variants:
 ```
 library(tidyverse)
 load("phyc_output_file_name.rda")
-df <- as_tibble(cbind(hogwash_phyc$hit_pvals$fdr_corrected_pvals, hogwash_phyc$convergence$epsilon))
+df <- as_tibble(cbind(hogwash_phyc$hit_pvals$fdr_corrected_pvals, 
+                      hogwash_phyc$convergence$epsilon))
 colnames(df) <- c("P-value", "Epsilon")
 df %>% 
   ggplot(aes(x = Epsilon, y = `P-value`)) + 
