@@ -34,7 +34,7 @@ We've observed that some of these variants are highly dispersed on the tree (fol
 Contrast this to another genotype with far more high confidence tree edges.
 <img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/sim162_geno_trans.png" width="400" >
 
-Here are those two genotypes plotted again. Note that Sim162 beta<sub>genotype<\sub> = 5, while Sim25149 beta<sub>genotype<\sub> = 54. 
+Here are those two genotypes plotted again. Note that Sim162 beta<sub>genotype</sub> = 5, while Sim25149 beta<sub>genotype</sub> = 54. 
 
 <img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/poor_correlation_p_e_genotypes_of_interest.png" width="500" >
 
