@@ -100,4 +100,4 @@ Example:
   - `$num_hi_conf_edges` Number of high confidence edges for each genotype-phenotype pair.
   - `$N` β<sub>genotype</sub><sup>T</sup>β<sub>phenotype</sub> for each genotype-phenotype pair.
 
-Next: Some suggestions for [Exploring your hogwash results.](https://github.com/katiesaund/hogwash/wiki/F\)-Contextualizing-your-hogwash-results)
+Next: Some suggestions for [exploring your hogwash results.](https://github.com/katiesaund/hogwash/wiki/F\)-Exploring-your-hogwash-results)
