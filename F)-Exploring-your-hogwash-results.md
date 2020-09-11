@@ -1,5 +1,9 @@
 Sometimes running hogwash can lead to an a large number of results. This page will provide some suggestions for dissecting these results. 
 
+### Plot all of your variants: P-value vs. epsilon
+
+### Use the raw P-value to adjust the P-value with your preferred method
+
 ### Highly significant variants with low convergence may be due to high beta<sub>genotype</sub>
 We expect a positive correlation between the -log(P-value) and epsilon for the variants tested. Sometimes variants clearly buck this trend (red genotypes on the plot below). 
 
