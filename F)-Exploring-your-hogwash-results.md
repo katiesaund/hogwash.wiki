@@ -23,23 +23,30 @@ p.adjust(hogwash_phyc$raw_pvals[, 1], method = "bonferroni")
 
 
 ### Highly significant variants with low convergence may be due to high beta<sub>genotype</sub>
-We expect a positive correlation between the -log(P-value) and epsilon for the variants tested.
+We expect a positive correlation between the -log(P-value) and epsilon for the variants tested, as shown in this plot.  
+
 <img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/good_correlation_p_e.png" width="500" >
 
- Sometimes variants clearly buck this trend (red genotypes on the plot below). 
+ Sometimes variants clearly buck this trend; some variants are highly significant but also have low epsilon values. Notice many of the genotypes highlighted in red. 
+
 <img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/poor_correlation_p_e.png" width="500" >
 
 In our own data we find that some variants with relatively high beta<sub>genotype</sub> are highly significant but have very low epsilon values. The red genotypes from the previous plot are shown again here in red.  
+
 <img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/poor_correlation_beta_p.png" width="500" >
+
 <img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/poor_correlation_beta_e.png" width="500" >
 
-We've observed that some of these variants are highly dispersed on the tree (following White Noise or even over dispersed) and as a result can have fairly low confidence ancestral reconstructions so their reconstruction is limited to a very shallow portion of the tree. In the following tree illustrating genotype transitions for one such genotype notice that much of the tree is low confidence (grey edges). 
+We've observed that some of these variants are highly dispersed on the tree and as a result can have fairly low confidence ancestral reconstructions so their reconstruction is limited to a very shallow portion of the tree. In the following tree, which illustrates genotype transitions for one such genotype, notice that much of the tree is low confidence (grey edges). Sim25149 has a high beta<sub>genotype</sub> of 54. 
+
+
 <img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/sim25149_geno_trans.png" width="400" >
 
-Contrast this to another genotype with far more high confidence tree edges.
+Contrast this to another genotype with far more high confidence tree edges; Sim162 has a low beta<sub>genotype</sub> = 5.
+
 <img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/sim162_geno_trans.png" width="400" >
 
-Here are those two genotypes plotted again. Note that Sim162 beta<sub>genotype</sub> = 5, while Sim25149 beta<sub>genotype</sub> = 54. 
+Here are those two genotypes highlighted on the P-value vs. Epsilon plot. 
 
 <img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/poor_correlation_p_e_genotypes_of_interest.png" width="500" >
 
