@@ -17,7 +17,9 @@ df %>%
 
 ### Use the raw P-value to adjust the P-value with your preferred method
 If you would rather use Bonferroni to adjust your P-values you can access the raw, -log(P-values) in hogwash_phyc$raw_pvals and then apply Bonferroni yourself. 
-```p.adjust(hogwash_phyc$raw_pvals[, 1], method = "bonferroni")```
+```
+p.adjust(hogwash_phyc$raw_pvals[, 1], method = "bonferroni")
+```
 
 
 ### Highly significant variants with low convergence may be due to high beta<sub>genotype</sub>
