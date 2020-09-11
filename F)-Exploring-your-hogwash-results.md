@@ -22,17 +22,17 @@ We expect a positive correlation between the -log(P-value) and epsilon for the v
 <img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/good_correlation_p_e.png" width="500" >
 
  Sometimes variants clearly buck this trend (red genotypes on the plot below). 
-<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/bad_correlation_p_e.png" width="500" >
+<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/poor_correlation_p_e.png" width="500" >
 
 In our own data we find that some variants with relatively high beta<sub>genotype</sub> are highly significant but have very low epsilon values. The red genotypes from the previous plot are shown again here in red.  
-<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/bad_correlation_beta_p.png" width="500" >
-<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/bad_correlation_beta_e.png" width="500" >
+<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/poor_correlation_beta_p.png" width="500" >
+<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/poor_correlation_beta_e.png" width="500" >
 
 We've observed that some of these variants are highly dispersed on the tree (following White Noise or even over dispersed) and as a result can have fairly low confidence ancestral reconstructions so their reconstruction is limited to a very shallow portion of the tree. In the following tree illustrating genotype transitions for one such genotype notice that much of the tree is low confidence (grey edges). 
-<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/sim25149_geno_trans.png" width="500" >
+<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/sim25149_geno_trans.png" width="400" >
 
 Contrast this to another genotype with far more high confidence tree edges.
-<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/sim162_geno_trans.png" width="500" >
+<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/sim162_geno_trans.png" width="400" >
 
 Here are those two genotypes plotted again. Note that Sim162 beta<sub>genotype<\sub> = 5, while Sim25149 beta<sub>genotype<\sub> = 54. 
 
