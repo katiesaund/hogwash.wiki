@@ -30,7 +30,7 @@ hogwash(pheno,
 `pheno` Phenotype - must be provided by the user    
 `geno` Genotype - must be provided by the user  
 `tree` Phylogenetic tree - must be provided by the user  
-`tree_type` Either "phylogram" or "fan". 
+`tree_type` Either "phylogram" or "fan".  
 `file_name` Prefix for both the .pdf and .rda output files - must be a character string  
 `dir` Directory in which to save the output files  
 `perm` Number of permutations to run  
