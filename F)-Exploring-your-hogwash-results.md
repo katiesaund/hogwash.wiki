@@ -57,6 +57,6 @@ Sometimes your phenotype and genotype plots may be an edge leading to a tree tip
 
 To illustrate this scenario we've plotted one such tree where three edges are 10%+ of the total tree length (orange) or <10% of the total tree length (black). Then we've shown results from running hogwash on that same tree. You'll notice the tree edges that are greyed out in the phenotype reconstruction match the overly long edges on the previous tree. 
 
-<insert tree images>
+TODO: insert tree images
 
 
