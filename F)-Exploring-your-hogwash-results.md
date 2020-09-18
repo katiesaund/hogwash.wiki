@@ -62,12 +62,12 @@ TODO: insert tree images
 ### Sometimes the ancestral reconstructions are a bit... wacky.  
 Most of the time the ancestral reconstruction inferred from your tree & genotype look pretty great (plausible, fairly parsimonious). This one, for example:   
 
-<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/good_looking_reconstruction.png" width="500" >
+<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/good_looking_reconstruction.png" width="300" >
  
 
 The ancestral reconstruction step is performed by ape::ace(). For binary inputs (genotypes or binary phenotypes) ancestral reconstruction is run twice: once with an equal rates (ER) model and once with an all rates different (ARD) model. Hogwash chooses the best model based on comparison between the models' log likelihoods and the Akaike Information Criterion (AIC). Most of the time, this seems to choose a pretty good looking reconstruction. For example, hogwash will choose ER (left) over ARD (right) in this case:  
 
-<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/er_good_ard_bad_reconstruction.png" width="500" >
+<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/er_good_ard_bad_reconstruction.png" width="600" >
 
 However, occasionally, either the chosen model isn't very convincing or both models aren't convincing. This is a short coming of ancestral reconstruction. Hogwash may provide hard to interpret results if the ancestral reconstruction looks questionable. In this case, both results are pretty questionable and, given that the variant occurs in a clonal group we would want to exclude this particular variant from analysis because it doesn't converge on the tree at all: 
 
