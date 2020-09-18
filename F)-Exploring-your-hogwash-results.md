@@ -69,7 +69,9 @@ The ancestral reconstruction step is performed by ape::ace(). For binary inputs 
 
 <img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/er_good_ard_bad_reconstruction.png" width="600" >
 
-However, occasionally, either the chosen model isn't very convincing or both models aren't convincing. This is a short coming of ancestral reconstruction. Hogwash may provide hard to interpret results if the ancestral reconstruction looks questionable. In this case, both results are pretty questionable and, given that the variant occurs in a clonal group we would want to exclude this particular variant from analysis because it doesn't converge on the tree at all: 
+However, occasionally, either the chosen model isn't very convincing or both models aren't convincing. This is a short coming of ancestral reconstruction. Hogwash may provide hard to interpret results if the ancestral reconstruction looks questionable. 
 
-<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/both_bad_reconstructions.png" width="500" >
+Take, for example, this case below. Both the ER and ARD reconstruction results are pretty questionable as there are seemingly spurious red edges leading to black tips and black edges leading to the one red clonal group. A parsimonious reconstruction might have given us a tree where one red edge leads to the red clonal group; then hogwash would exclude this particular variant from analysis because it doesn't converge on the tree at all. 
+
+<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/both_bad_reconstructions.png" width="600" >
 
