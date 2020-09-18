@@ -73,7 +73,7 @@ The default value is 10,000.
 The default value is 0.15.   
 
 ### Tree type
-The user can select to plot the tree as a phylogram (right-facing, square tree; default) or a fan (circular). Note, the phylogram is plotting ignoring tree edge lengths and the fan is plotted using tree edge lengths.
+The user can select to plot the tree as a "phylogram" (right-facing, square tree; default) or a "fan" (circular). Note, the phylogram is plotted ignoring tree edge lengths and the fan is plotted using tree edge lengths.
   
 ### Bootstrap support value confidence threshold  
 The default value is 0.70 based on the value found in [Farhat et al’s 2013 Nature genetics paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3887553/). However, think carefully about the bootstrap confidence threshold you choose. For example, IQ-TREE is an increasingly popular method by which to create phylogenetic trees. The ultrafast bootstrap (UFBoot) support values are not the same as normal bootstrap support values. [UFBOOT support values are only considered high confidence for >= 0.95.](http://www.iqtree.org/doc/Frequently-Asked-Questions)
