@@ -59,4 +59,15 @@ To illustrate this scenario we've plotted one such tree where three edges are 10
 
 TODO: insert tree images
 
+### Sometimes the ancestral reconstructions are a bit... wacky.  
+Most of the time the ancestral reconstruction inferred from your tree & genotype look pretty great (plausible, fairly parsimonious). This one, for example:   
+
+TODO: insert handsome reconstruction.  
+
+The ancestral reconstruction step is performed by ape::ace(). For binary inputs (genotypes or binary phenotypes) ancestral reconstruction is run twice: once with an equal rates (ER) model and once with an all rates different (ARD) model. Hogwash chooses the best model based on comparison between the models' log likelihoods and the Akaike Information Criterion (AIC). Most of the time, this seems to choose a pretty good looking reconstruction. For example, hogwash will choose ER (left) over ARD (right) in this case:  
+
+TODO: insert ER vs ARD reconstruction comparisons.  
+
+However, occasionally, either the chosen model isn't very convincing or both models aren't convincing. This is a short coming of ancestral reconstruction. Hogwash may provide hard to interpret results if the ancestral reconstruction looks questionable. 
+
 
