@@ -75,3 +75,4 @@ Take, for example, this case below. Both the ER and ARD reconstruction results a
 
 <img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/both_bad_reconstructions.png" width="600" >
 
+Keep this odd case in mind if you get some inexplicable hogwash results -- the issue may be the underlying ancestral reconstruction.  
