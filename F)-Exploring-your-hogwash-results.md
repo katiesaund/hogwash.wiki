@@ -59,7 +59,7 @@ To illustrate this scenario we've plotted one such tree where three edges are 10
 
 TODO: insert tree images
 
-### Sometimes the ancestral reconstructions are a bit... wacky.  
+### When the ancestral reconstructions are a bit... wacky.  
 Most of the time the ancestral reconstruction inferred from your tree & genotype look pretty great (plausible, fairly parsimonious). This one, for example:   
 
 <img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/good_looking_reconstruction.png" width="300" >
