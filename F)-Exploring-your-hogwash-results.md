@@ -53,18 +53,15 @@ Here are those two genotypes highlighted on the P-value vs. Epsilon plot.
 In effect, the restriction of the reconstruction to the tips of the tree and other very recent edges means that genotype transition edges may be found on only very short tree edges. As a result of these short edge length genotype transitions in addition to the presence some moderately long non-transition edges in the reconstruction the sampling method of the permutation step will result in a highly significant P-value for the genotype. 
 
 ### Sometimes tree tips get classified as low-confidence
-Sometimes your phenotype and genotype plots may have an edge leading to a tree tip classified as low confidence (grey color). At first this can be alarming because a phenotype or genotype reconstruction at a tree tip should always be high confidence, because the value is simply inferred as the tip value. But, keep in mind that hogwash also considers the length of the edge. If an edge is very long (10+% of the sum of all edge lengths in the tree) then the edge is classified as low confidence.  
+Sometimes your phenotype and genotype plots may have an edge leading to a tree tip classified as low confidence (grey color). At first this can be alarming because a phenotype or genotype reconstruction at a tree tip should always be high confidence, because the value is simply inferred as the tip value. But, keep in mind that hogwash also considers the length of the edge. If an edge is very long (10+% of the sum of all edge lengths in the tree) then the edge is classified as low confidence.    
 
-<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_synchronous_dummy_tree_has_low_confidence_tips_just_phenotype_for_wiki.pdf" width="300" >
+<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/hogwash_synchronous_dummy_tree_has_low_confidence_tips_just_phenotype_for_wiki.png" width="300" >
 
-To illustrate this scenario we've re-plotted the above tree but now (a) recolored the tree edges that are 10%+ of the total tree length (orange) or <10% of the total tree length (black) and (b) used the tree edge lengths in the plot. Notice that the tree edges that are greyed out in the phenotype reconstruction match the overly long edges. 
+To illustrate this scenario we've re-plotted the above tree but now (a) recolored the tree edges that are 10%+ of the total tree length (orange) or <10% of the total tree length (black) and (b) used the tree edge lengths in the plot. Notice that the tree edges that are greyed out in the phenotype reconstruction match the overly long edges.  
 
-<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/overlong_edge_example.pdf" width="300" >
+<img src="https://github.com/katiesaund/hogwash/blob/master/inst/wiki_images/overlong_edge_example.png" width="300" >
 
-If you're interested in how edges are classified as overly long or not see the function `hogwash::identify_short_edges()`. 
-
-
-TODO: insert tree images
+If you're interested in how edges are classified as overly long or not see the function `hogwash::identify_short_edges()`.   
 
 ### When the ancestral reconstructions are a bit... wacky.  
 Most of the time the ancestral reconstruction inferred from your tree & genotype look pretty great (plausible, fairly parsimonious). This one, for example:   
