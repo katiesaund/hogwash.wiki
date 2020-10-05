@@ -79,7 +79,7 @@ The user can select to plot the tree as a "phylogram" (right-facing, square tree
 The default value is 0.70 based on the value found in [Farhat et al’s 2013 Nature genetics paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3887553/). However, think carefully about the bootstrap confidence threshold you choose. For example, IQ-TREE is an increasingly popular method by which to create phylogenetic trees. The ultrafast bootstrap (UFBoot) support values are not the same as normal bootstrap support values. [UFBOOT support values are only considered high confidence for >= 0.95.](http://www.iqtree.org/doc/Frequently-Asked-Questions)
 
 #### Data set size
-Note: Hogwash is computationally slow so very large datasets are unlikely to finish within a reasonable amount of time. We have typically been working with <500 samples and <500,000 genomic variants. 
+Note: Hogwash is computationally slow so very large datasets are unlikely to finish within a reasonable amount of time. We have typically been working with <500 samples and <500,000 genomic variants. In practice, it is possible to split large genotype matrices into multiple sub-matrices and run hogwash in parallel on those sub-matrices in order to complete faster. 
 
 
 Next: the [hogwash outputs](https://github.com/katiesaund/hogwash/wiki/E\)-hogwash-outputs).
