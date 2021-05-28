@@ -78,6 +78,17 @@ The user can select to plot the tree as a "phylogram" (right-facing, square tree
 ### Bootstrap support value confidence threshold  
 The default value is 0.70 based on the value found in [Farhat et al’s 2013 Nature genetics paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3887553/). However, think carefully about the bootstrap confidence threshold you choose. For example, IQ-TREE is an increasingly popular method by which to create phylogenetic trees. The ultrafast bootstrap (UFBoot) support values are not the same as normal bootstrap support values. [UFBOOT support values are only considered high confidence for >= 0.95.](http://www.iqtree.org/doc/Frequently-Asked-Questions)
 
+### Strain ID
+This is a key that categorizes each sample into a user-defined group. It could be strain type, isolation location, species of host, etc... The  ID supplied in the column just needs to be a character. In the output PDF the tree tips will be colored by this supplied ID. ID colors are automatically generated (you can't pick the colors). 
+
+|                  | strain_id |   
+|---------------|-------------------------|  
+| sample_1 | "ribotype_027" |   
+| sample_2 | "ribotype_014" |   
+| sample_3 | "ribotype_014" |  
+| sample_4 | "ribotype_014" |    
+
+
 #### Data set size
 Note: Hogwash is computationally slow so very large datasets are unlikely to finish within a reasonable amount of time. We have typically been working with <500 samples and <500,000 genomic variants. In practice, it is possible to split large genotype matrices into multiple sub-matrices and run hogwash in parallel on those sub-matrices in order to complete faster. 
 
